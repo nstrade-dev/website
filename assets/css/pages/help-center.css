@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Help Center — page-only styles (search hero, category chips, blocks).
+   The answers themselves are the system accordion (.qa).
+   ========================================================================== */
+
+/* ---------- hero: the search is the page ---------- */
+.hc-hero { padding-bottom: clamp(64px, 8vw, 112px); }
+.hc-hero .phero__copy .lead { max-width: 56ch; }
+.hc-search { width: min(100%, 640px); margin-top: 36px; }
+.hc-search__field {
+  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 8px 0 20px; border-radius: 18px; cursor: text;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)), rgba(6, 10, 20, .82);
+  border: 1px solid rgba(200, 220, 255, .28);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 24px 60px -24px rgba(3, 14, 70, .9), 0 0 60px -20px rgba(42, 102, 255, .5);
+  transition: border-color .25s ease, box-shadow .3s ease;
+}
+.hc-search__field:hover { border-color: rgba(200, 220, 255, .45); }
+.hc-search__field:focus-within { border-color: var(--blue-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 4px rgba(42, 102, 255, .22), 0 24px 60px -24px rgba(3, 14, 70, .9), 0 0 70px -16px rgba(42, 102, 255, .7); }
+.hc-search__field > .ico { width: 20px; height: 20px; color: var(--blue-3); }
+.hc-search__field input { flex: 1; min-width: 0; height: 58px; background: none; border: 0; outline: 0; font-size: 1.0625rem; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.hc-search__field input::placeholder { color: var(--ink-3); }
+.hc-search__field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.hc-search__clear { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; color: var(--ink-3); transition: color .25s ease, background-color .25s ease; }
+.hc-search__clear:hover { color: var(--ink); background: rgba(255, 255, 255, .07); }
+.hc-search__clear .ico { width: 18px; height: 18px; }
+
+.hc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 860px; margin-top: 20px; }
+.hc-chip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+  font-size: .875rem; color: var(--ink-2); background: rgba(6, 10, 20, .6); border: 1px solid var(--line-2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .3s ease;
+}
+.hc-chip:hover { color: var(--ink); border-color: var(--line-3); }
+.hc-chip.is-active { color: #fff; background: linear-gradient(180deg, #3c75f5, #1f4fdd); border-color: rgba(190, 215, 255, .55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 8px 22px -8px rgba(42, 102, 255, .85); }
+
+/* ---------- answers ---------- */
+.hc { padding-top: clamp(40px, 5vw, 72px); }
+.hc-block { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 24px clamp(32px, 6vw, 96px); scroll-margin-top: calc(var(--nav-h) + 24px); }
+.hc-block + .hc-block { margin-top: clamp(48px, 6vw, 88px); }
+.hc-block .faq__copy { gap: 14px; }
+.hc-block .h2 { text-wrap: balance; }
+.hc-empty { max-width: 720px; margin: clamp(8px, 2vw, 24px) auto 0; }
+.hc.is-filtered .hc-block + .hc-block { margin-top: clamp(32px, 4vw, 56px); }
+/* a match found by search gets a hairline of light */
+.hc.is-searching .qa.is-open { border-bottom-color: rgba(120, 165, 255, .35); }
+.qa[hidden] { display: none; }
+
+@media (max-width: 860px) {
+  .hc-block { grid-template-columns: 1fr; gap: 16px; }
+  .hc-block .faq__copy { gap: 10px; }
+}
+@media (max-width: 640px) {
+  .hc-hero .eyebrow { font-size: .6875rem; letter-spacing: .06em; white-space: nowrap; }
+  .hc-search { margin-top: 28px; }
+  .hc-search__field { min-height: 56px; padding-left: 16px; border-radius: 16px; }
+  .hc-search__field input { height: 54px; font-size: 1rem; }
+  /* one swipeable row instead of four wrapped ones */
+  .hc-chips { flex-wrap: nowrap; justify-content: flex-start; align-self: stretch; max-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent); }
+  .hc-chips::-webkit-scrollbar { display: none; }
+  .hc-chip { flex: none; scroll-snap-align: start; }
+}
+
+/* without JavaScript every answer is simply open */
+html:not(.js) .qa__a { grid-template-rows: 1fr; visibility: visible; }
+html:not(.js) .qa__a > div > * { opacity: 1; transform: none; }
+html:not(.js) .qa__plus { display: none; }

@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Legalitas — page-only styles. Structure comes from system.css.
+   ========================================================================== */
+
+.phero__copy .h1 { max-width: 18ch; }
+.section__head--wide { max-width: 920px; }
+
+/* ---------- 01 entities & licence ---------- */
+.lic { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; }
+.lic__cards { display: grid; gap: 16px; }
+.lic-card .card__body { gap: 12px; padding: clamp(22px, 2.8vw, 32px); }
+.lic-card .h3 { font-size: 1.375rem; font-weight: 450; letter-spacing: -.02em; margin-top: 6px; text-wrap: balance; }
+.lic-no { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .9375rem; letter-spacing: .04em; color: var(--blue-3); font-variant-numeric: tabular-nums; }
+.card--hi .lic-no { color: var(--ice); }
+.lic-copy { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -10px; border-radius: 10px; color: var(--ink-3); transition: color .25s ease, background-color .25s ease; }
+.lic-copy:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.lic-copy .ico { width: 16px; height: 16px; grid-area: 1 / 1; transition: opacity .25s ease, transform .35s var(--ease-out); }
+.lic-copy__ok { color: var(--ok); opacity: 0; transform: scale(.5); }
+.lic-copy.is-done .ico:not(.lic-copy__ok) { opacity: 0; transform: scale(.5); }
+.lic-copy.is-done .lic-copy__ok { opacity: 1; transform: none; }
+
+/* explanation graphic: the chain of permits lights up top to bottom (8s loop) */
+.entity { justify-content: center; padding: clamp(20px, 2.6vw, 32px); }
+.entity__viz { --t: 8s; display: grid; }
+.ent { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); animation: ent-on-0 var(--t) var(--ease) infinite; }
+.ent:nth-of-type(3) { animation-name: ent-on-1; }
+.ent:nth-of-type(5) { animation-name: ent-on-2; }
+.ent:nth-of-type(7) { animation-name: ent-on-3; }
+.ent > span:last-child { display: grid; gap: 3px; min-width: 0; }
+.ent b { font-size: .9375rem; font-weight: 500; line-height: 1.25; }
+.ent i { font-family: var(--mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); line-height: 1.4; }
+.ent .tile img { width: 18px; height: 18px; }
+.ent--hi { background: rgba(42, 102, 255, .1); border-color: rgba(110, 160, 255, .3); }
+@keyframes ent-on-0 { 0%, 1% { border-color: var(--line); box-shadow: none; } 5%, 88% { border-color: rgba(150, 190, 255, .75); box-shadow: 0 0 26px -6px rgba(42, 102, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .1); } 96%, 100% { border-color: var(--line); box-shadow: none; } }
+@keyframes ent-on-1 { 0%, 15% { border-color: var(--line); box-shadow: none; } 19%, 88% { border-color: rgba(150, 190, 255, .75); box-shadow: 0 0 26px -6px rgba(42, 102, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .1); } 96%, 100% { border-color: var(--line); box-shadow: none; } }
+@keyframes ent-on-2 { 0%, 31% { border-color: var(--line); box-shadow: none; } 35%, 88% { border-color: rgba(150, 190, 255, .75); box-shadow: 0 0 26px -6px rgba(42, 102, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .1); } 96%, 100% { border-color: var(--line); box-shadow: none; } }
+@keyframes ent-on-3 { 0%, 47% { border-color: var(--line); box-shadow: none; } 51%, 88% { border-color: rgba(150, 190, 255, .75); box-shadow: 0 0 26px -6px rgba(42, 102, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .1); } 96%, 100% { border-color: var(--line); box-shadow: none; } }
+.ent__link { position: relative; height: 40px; margin-left: 33px; border-left: 1px dashed var(--line-2); display: flex; align-items: center; }
+.ent__link em { margin-left: 20px; font-family: var(--mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.ent__link::before { content: ""; position: absolute; left: -3.5px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 2px var(--blue-2); opacity: 0; animation: ent-bead var(--t) var(--ease-in-out) infinite; animation-delay: calc(var(--t) * (var(--i) * .16 + .055)); }
+@keyframes ent-bead { 0% { opacity: 0; transform: translateY(0); } 2% { opacity: 1; } 10% { opacity: 1; transform: translateY(40px); } 12%, 100% { opacity: 0; transform: translateY(40px); } }
+.entity:not(.is-live) .entity__viz *, .entity:not(.is-live) .entity__viz *::before { animation-play-state: paused !important; }
+
+/* ---------- 02 scope ---------- */
+.scope__card .card__body { gap: 22px; padding: clamp(22px, 2.8vw, 32px); }
+.scope__title { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 500; letter-spacing: -.015em; }
+.scope__title .pill { width: 32px; height: 32px; padding: 0; justify-content: center; }
+.scope__title .pill .ico { width: 16px; height: 16px; }
+.scope__card--yes { border-color: rgba(88, 224, 165, .22); }
+.scope__card--no { border-color: rgba(255, 122, 133, .22); }
+.scope__warn { margin-top: 16px; }
+
+/* ---------- 03 verify ---------- */
+.verify { --t: 10s; display: grid; gap: 16px; }
+.verify:not(.is-live) *, .verify:not(.is-live) *::before, .verify:not(.is-live) *::after { animation-play-state: paused !important; }
+.verify__viz { padding: clamp(14px, 2vw, 24px); }
+.vb { border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: #05080f; }
+.vb__bar { display: flex; align-items: center; gap: 7px; height: 44px; padding-inline: 16px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .025); }
+.vb__bar > i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.vb__url { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--line-2); font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; color: var(--ink-2); animation: vb-s1 var(--t) var(--ease) infinite; }
+.vb__url .ico { width: 13px; height: 13px; color: var(--ok); }
+.vb__body { position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; padding: 20px; min-height: 216px; }
+.vb__cats, .vb__rows { display: grid; gap: 8px; align-content: start; }
+.vb__cats li { height: 36px; border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px solid transparent; }
+.vb__cats li.is-key { display: flex; align-items: center; padding-inline: 12px; font-size: .8125rem; color: var(--ink-2); white-space: nowrap; animation: vb-s2 var(--t) var(--ease) infinite; }
+.vb__rows li { display: flex; align-items: center; gap: 14px; height: 40px; padding-inline: 14px; border-radius: 10px; border: 1px solid var(--line); }
+.vb__rows li > span { height: 6px; border-radius: 999px; background: rgba(160, 190, 255, .16); width: 34%; }
+.vb__rows li > span:last-child { width: 22%; margin-left: auto; }
+.vb__rows li.is-key { animation: vb-s3 var(--t) var(--ease) infinite; }
+.vb__rows li.is-key b { font-size: .8125rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vb__rows li.is-key em { margin-left: auto; font-family: var(--mono); font-size: .6875rem; letter-spacing: .04em; color: var(--blue-3); white-space: nowrap; }
+.vb__rows li.is-key .ico { width: 16px; height: 16px; color: var(--ok); opacity: 0; animation: vb-ok var(--t) var(--ease) infinite; }
+.vb__tg { position: absolute; right: 20px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; font-size: .8125rem; color: #fff; background: linear-gradient(180deg, #3c75f5, #1a48d6); border: 1px solid rgba(190, 215, 255, .55); box-shadow: 0 12px 30px -8px rgba(42, 102, 255, .8); opacity: 0; animation: vb-tg var(--t) var(--ease-out) infinite; }
+.vb__tg .ico { width: 14px; height: 14px; }
+/* each element is "the active one" for a quarter of the loop, then stays marked as done */
+@keyframes vb-s1 { 0%, 1% { border-color: var(--line-2); background-color: transparent; color: var(--ink-2); box-shadow: none; } 4%, 24% { border-color: rgba(150, 190, 255, .85); background-color: rgba(42, 102, 255, .2); color: #fff; box-shadow: 0 0 24px -6px rgba(42, 102, 255, .9); } 28%, 95% { border-color: rgba(110, 160, 255, .4); background-color: rgba(42, 102, 255, .08); color: var(--ink); box-shadow: none; } 100% { border-color: var(--line-2); background-color: transparent; color: var(--ink-2); box-shadow: none; } }
+@keyframes vb-s2 { 0%, 26% { border-color: var(--line-2); background-color: transparent; color: var(--ink-2); box-shadow: none; } 29%, 49% { border-color: rgba(150, 190, 255, .85); background-color: rgba(42, 102, 255, .2); color: #fff; box-shadow: 0 0 24px -6px rgba(42, 102, 255, .9); } 53%, 95% { border-color: rgba(110, 160, 255, .4); background-color: rgba(42, 102, 255, .08); color: var(--ink); box-shadow: none; } 100% { border-color: var(--line-2); background-color: transparent; color: var(--ink-2); box-shadow: none; } }
+@keyframes vb-s3 { 0%, 51% { border-color: var(--line-2); background-color: transparent; color: var(--ink-2); box-shadow: none; } 54%, 74% { border-color: rgba(150, 190, 255, .85); background-color: rgba(42, 102, 255, .2); color: #fff; box-shadow: 0 0 24px -6px rgba(42, 102, 255, .9); } 78%, 95% { border-color: rgba(110, 160, 255, .4); background-color: rgba(42, 102, 255, .08); color: var(--ink); box-shadow: none; } 100% { border-color: var(--line-2); background-color: transparent; color: var(--ink-2); box-shadow: none; } }
+@keyframes vb-ok { 0%, 58% { opacity: 0; transform: scale(.4); } 63%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes vb-tg { 0%, 75% { opacity: 0; transform: translateY(10px); } 80%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+
+.vstep .card__body { gap: 14px; }
+.vstep__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-family: var(--mono); font-size: .875rem; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line-2); animation: vstep-n var(--t) var(--ease) infinite; animation-delay: calc(var(--t) * .25 * var(--i)); }
+.vstep { animation: vstep-card var(--t) var(--ease) infinite; animation-delay: calc(var(--t) * .25 * var(--i)); }
+.vstep .card__desc { font-size: 1rem; }
+@keyframes vstep-n { 0%, 1%, 28%, 100% { color: var(--ink-2); border-color: var(--line-2); background: var(--bg); box-shadow: none; } 4%, 24% { color: #fff; border-color: rgba(150, 190, 255, .7); background: #0b1840; box-shadow: 0 0 0 6px rgba(42, 102, 255, .12), 0 0 26px rgba(42, 102, 255, .7); } }
+@keyframes vstep-card { 0%, 1%, 28%, 100% { border-color: var(--line); } 4%, 24% { border-color: rgba(120, 165, 255, .45); } }
+.verify__actions { margin-top: clamp(24px, 3vw, 40px); }
+
+/* ---------- 05 certified professionals ---------- */
+.profs .row { align-items: center; }
+.profs .row__text b { color: var(--ink); font-weight: 500; font-family: var(--mono); font-size: .9375em; letter-spacing: .02em; }
+.profs__note { margin-top: 20px; }
+
+/* ---------- 06 journey ---------- */
+.journey { max-width: 760px; margin-inline: auto; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .vsteps { --cols: 2; }
+}
+@media (max-width: 860px) {
+  .lic { grid-template-columns: 1fr; }
+  .vb__body { grid-template-columns: 1fr; min-height: 0; padding-bottom: 68px; }
+  .vb__cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vb__cats li.is-key { grid-column: span 2; order: -1; }
+  .vb__cats li:nth-child(n + 4) { display: none; }
+  .profs .row { grid-template-columns: 40px minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .vb__rows li:nth-child(n + 4) { display: none; }
+  .vb__rows li.is-key { height: auto; min-height: 56px; padding-block: 10px; flex-wrap: wrap; gap: 4px 10px; }
+  .vb__rows li.is-key b { flex: 1 1 100%; }
+  .vb__rows li.is-key em { margin-left: 0; margin-right: auto; }
+  .vb__body { padding: 14px 14px 64px; }
+  .vb__tg { right: 14px; bottom: 14px; }
+  .ent { padding: 12px 14px; gap: 12px; }
+  .ent__link { margin-left: 31px; }
+  .lic-no { font-size: .8125rem; letter-spacing: .02em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb__rows li.is-key .ico, .vb__tg { opacity: 1; }
+}
+
+/* tablet: a lone third card spans the row instead of leaving a hole */
+@media (min-width: 641px) and (max-width: 860px) {
+  .grid--3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Career — page-only styles. Structure comes from system.css.
+   ========================================================================== */
+
+/* ---------- hero ---------- */
+.career-hero .phero__copy .h1 { max-width: 14ch; }
+.career-hero__stats { width: 100%; max-width: 960px; margin-top: clamp(40px, 5vw, 64px) !important; text-align: left; }
+
+/* ---------- 02 life: the day ---------- */
+/* explanation graphic: a playhead crosses the six beats of the day (8s loop) */
+.dayline { --t: 8s; max-width: 820px; margin-inline: auto; padding: 28px clamp(20px, 3vw, 36px) 20px; }
+.dayline__track { position: relative; height: 2px; margin-top: 14px; background: var(--line-2); border-radius: 2px; }
+.dayline__track i { position: absolute; left: var(--at); top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0a1020; border: 1px solid rgba(150, 190, 255, .6); }
+.dayline__track i.is-live { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #0b2a22; border-color: var(--ok); box-shadow: 0 0 0 5px rgba(88, 224, 165, .12), 0 0 14px rgba(88, 224, 165, .6); }
+.dayline__head { position: absolute; top: 50%; left: 0; width: 22%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, var(--blue-2) 60%, #fff); box-shadow: 0 0 12px var(--blue-2); animation: dayline-run var(--t) linear infinite; }
+@keyframes dayline-run { from { left: -22%; } to { left: 100%; } }
+.dayline__times { position: relative; height: 20px; margin-top: 20px; }
+.dayline__times li { position: absolute; left: var(--at); transform: translateX(-50%); font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dayline__times li.is-live { color: var(--ink); }
+.dayline__legend { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.dayline__legend .status { font-size: inherit; color: var(--ink-2); }
+.dayline:not(.is-live) .dayline__head { animation-play-state: paused; }
+
+.ops { max-width: 820px; margin: clamp(24px, 3vw, 40px) auto 0; }
+.op__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.op__time { font-family: var(--mono); font-size: 1.125rem; font-weight: 500; letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.op__time small { margin-left: 8px; font-size: .625rem; letter-spacing: .14em; color: var(--ink-3); }
+.op__top .pill { text-transform: uppercase; letter-spacing: .1em; font-family: var(--mono); font-size: .625rem; padding: 7px 10px; }
+.op__top .dot { margin-right: 2px; }
+.ops .stage__title { margin-top: 12px; }
+.ops .stage.op--live.is-passed .stage__node { color: var(--ok); border-color: rgba(88, 224, 165, .7); background: #071d19; box-shadow: 0 0 0 6px rgba(88, 224, 165, .1), 0 0 24px rgba(88, 224, 165, .5); }
+
+.culture { margin-top: clamp(32px, 4vw, 56px); }
+.culture .card__body { gap: 8px; }
+.culture .card__desc { font-size: .875rem; }
+
+/* ---------- 03 path ---------- */
+.path { --t: 8s; }
+.path__rail { position: relative; height: 44px; margin-bottom: 4px; }
+.path__rail::before, .path__fill { content: ""; position: absolute; top: 50%; left: 16.666%; right: 16.666%; height: 1px; background: var(--line-2); }
+.path__fill { background: linear-gradient(90deg, var(--blue), var(--blue-2) 70%, #e3ecff); box-shadow: 0 0 12px var(--blue-2); transform-origin: 0 50%; transform: scaleX(0); animation: path-fill var(--t) var(--ease-in-out) infinite; }
+.path__rail i { position: absolute; top: 50%; left: calc(16.666% + var(--i) * 33.333%); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-2); animation: path-node-0 var(--t) var(--ease) infinite; }
+.path__rail i:nth-of-type(2) { animation-name: path-node-1; }
+.path__rail i:nth-of-type(3) { animation-name: path-node-2; }
+.path__rail i:last-child { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+@keyframes path-fill { 0%, 6% { transform: scaleX(0); opacity: 1; } 30%, 36% { transform: scaleX(.5); } 60%, 90% { transform: scaleX(1); opacity: 1; } 98%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes path-node-0 { 0%, 2% { border-color: var(--line-2); background: var(--bg); box-shadow: none; } 6%, 92% { border-color: rgba(150, 190, 255, .8); background: #0b1840; box-shadow: 0 0 0 6px rgba(42, 102, 255, .12), 0 0 22px rgba(42, 102, 255, .8); } 98%, 100% { border-color: var(--line-2); background: var(--bg); box-shadow: none; } }
+@keyframes path-node-1 { 0%, 30% { border-color: var(--line-2); background: var(--bg); box-shadow: none; } 34%, 92% { border-color: rgba(150, 190, 255, .8); background: #0b1840; box-shadow: 0 0 0 6px rgba(42, 102, 255, .12), 0 0 22px rgba(42, 102, 255, .8); } 98%, 100% { border-color: var(--line-2); background: var(--bg); box-shadow: none; } }
+@keyframes path-node-2 { 0%, 58% { border-color: var(--line-2); background: var(--bg); box-shadow: none; } 62%, 92% { border-color: rgba(150, 190, 255, .8); background: #0b1840; box-shadow: 0 0 0 6px rgba(42, 102, 255, .12), 0 0 22px rgba(42, 102, 255, .8); } 98%, 100% { border-color: var(--line-2); background: var(--bg); box-shadow: none; } }
+.path:not(.is-live) .path__rail * { animation-play-state: paused !important; }
+.path__cell .card__body { gap: 12px; padding: clamp(22px, 2.6vw, 32px); }
+.path__cell .h3 { font-size: 1.5rem; font-weight: 450; letter-spacing: -.025em; }
+.path__list { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); gap: 10px; }
+.path__list li { font-size: .9375rem; }
+.path__cell--core .kicker { color: var(--ice); }
+
+/* ---------- 04 positions ---------- */
+.jobs { display: grid; gap: 12px; max-width: 1000px; margin-inline: auto; }
+.job { flex-direction: row; align-items: center; gap: clamp(20px, 3vw, 48px); padding: clamp(22px, 2.6vw, 32px); }
+.job:hover { border-color: var(--line-3); }
+.job__main { display: grid; gap: 12px; justify-items: start; flex: 1; min-width: 0; }
+.job__main .pill { text-transform: uppercase; letter-spacing: .1em; font-family: var(--mono); font-size: .625rem; padding: 7px 10px; }
+.job__title { font-size: 1.5rem; font-weight: 450; letter-spacing: -.025em; }
+.job__main .card__desc { max-width: 64ch; }
+.job__main .tags { margin-top: 4px; gap: 6px; }
+.job__main .tag { font-size: .625rem; padding: 6px 9px; text-transform: none; }
+.job__apply { flex: none; }
+.job--soon { border-style: dashed; background: none; }
+
+/* ---------- 05 voices ---------- */
+.voice .card__body { gap: 20px; padding: clamp(22px, 2.6vw, 32px); }
+.voice__mark { width: 28px; height: 28px; color: var(--blue-2); }
+.voice__text { font-size: 1rem; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; flex: 1; }
+.voice .testi__by { padding-top: 20px; }
+.voices__tagline { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 56px); text-align: center; }
+.voices__tagline b { color: var(--ice); font-weight: 500; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .path__rail { display: none; }
+  .path__grid { grid-template-columns: 1fr; }
+  .job { flex-direction: column; align-items: stretch; }
+  .job__apply { align-self: flex-start; }
+  .voices { grid-template-columns: 1fr; }
+  .voices > :last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  .career-hero .eyebrow { font-size: .6875rem; letter-spacing: .08em; }
+  .dayline { padding: 22px 18px 16px; }
+  .dayline__times li:not(.is-live) { display: none; }
+  .op__time { font-size: 1rem; }
+  .job__apply { align-self: stretch; }
+  .culture { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .culture .card__body { padding: 16px; }
+  .voices__tagline { font-size: .625rem; letter-spacing: .14em; gap: 10px; }
+  .voices__tagline span { width: 16px; }
+}
+
+/* tablet: a lone third card spans the row instead of leaving a hole */
+@media (min-width: 641px) and (max-width: 860px) {
+  .grid--3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

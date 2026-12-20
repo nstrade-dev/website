@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Hypnotrade — page-only styles. Structure comes from system.css.
+   ========================================================================== */
+
+/* ---------- hero ---------- */
+.hyp-hero .phero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.hyp-hero .h1 { font-size: clamp(2.5rem, 6.8vw, 6.25rem); font-weight: 300; letter-spacing: -.02em; line-height: 1; }
+.hyp-hero .lead { max-width: 46ch; }
+
+.portrait { width: 100%; max-width: 420px; justify-self: end; margin: 0; }
+.portrait > img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 14%; }
+.portrait__plate {
+  position: absolute; inset: auto 20px 20px 20px; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04)), rgba(10, 16, 32, .68);
+  border: 1px solid rgba(200, 220, 255, .22);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 24px 48px -16px rgba(2, 8, 40, .8);
+}
+.portrait__plate > span:last-child { display: grid; gap: 3px; min-width: 0; }
+.portrait__plate b { font-size: .875rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+.portrait__plate i { font-size: .75rem; line-height: 1.3; color: var(--ink-2); }
+
+/* ---------- "apa itu": what changes in the mind ---------- */
+.state { padding: clamp(22px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 24px 28px; align-items: center; --t: 8s; }
+.state__head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.state__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-2); box-shadow: 0 0 10px 1px var(--blue-2); animation: pulse-dot 2.4s ease-in-out infinite; }
+.state__bars { display: grid; gap: 22px; }
+.state__bars li { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 10px 12px; align-items: center; }
+.state__bars i { grid-column: 1 / -1; font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.state__bars span { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.state__bars b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--blue-2) 70%, #cfe0ff); box-shadow: 0 0 12px var(--blue-2); transform-origin: 0 50%; transform: scaleX(var(--to)); animation: state-bar var(--t) var(--ease-in-out) infinite; }
+.state__bars li:first-child b { background: linear-gradient(90deg, #5a6a8c, #9aa8c4); box-shadow: none; }
+.state__bars .ico { width: 18px; height: 18px; color: var(--blue-3); animation: state-ico var(--t) var(--ease) infinite; }
+.state__bars li:first-child .ico { color: var(--ink-3); }
+@keyframes state-bar { 0%, 10% { transform: scaleX(var(--from)); } 40%, 88% { transform: scaleX(var(--to)); } 100% { transform: scaleX(var(--from)); } }
+@keyframes state-ico { 0%, 30% { opacity: 0; transform: translateY(4px); } 42%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.state__rings { position: relative; width: 132px; height: 132px; justify-self: center; }
+.state__rings i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(120, 165, 255, .5); animation: state-ring 4.8s var(--ease-out) infinite; opacity: 0; }
+.state__rings i:nth-child(2) { animation-delay: 1.6s; }
+.state__rings i:nth-child(3) { animation-delay: 3.2s; }
+@keyframes state-ring { 0% { transform: scale(.42); opacity: 0; } 20% { opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+.state__rings span { position: absolute; inset: 50% auto auto 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 50% 30%, #3c75f5, #12308f); border: 1px solid rgba(190, 215, 255, .55); box-shadow: 0 0 0 8px rgba(42, 102, 255, .12), 0 0 34px rgba(42, 102, 255, .7); }
+.state__rings span .ico { width: 24px; height: 24px; }
+.state:not(.is-live) * { animation-play-state: paused !important; }
+
+/* ---------- cara kerja: one wave, four stages ---------- */
+.waves__viz { position: relative; height: clamp(150px, 17vw, 210px); border-bottom: 1px solid var(--line); background: radial-gradient(60% 120% at 50% 110%, rgba(42, 102, 255, .16), transparent 70%); }
+.waves__viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.waves__stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wstage { position: relative; display: grid; align-content: start; gap: 10px; padding: clamp(20px, 2.2vw, 28px); border-left: 1px solid var(--line); transition: background-color .7s ease; }
+.wstage:first-child { border-left: 0; }
+.wstage::before { content: ""; position: absolute; inset: -1px 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--blue-2), #cfe0ff); box-shadow: 0 0 12px var(--blue-2); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--ease-out); }
+.wstage .kicker { color: var(--ink-3); transition: color .6s ease; }
+.wstage .h3 { font-size: 1.5rem; font-weight: 400; letter-spacing: -.025em; color: var(--ink-2); transition: color .6s ease; }
+.wstage.is-active { background: linear-gradient(180deg, rgba(42, 102, 255, .16), rgba(42, 102, 255, 0) 80%); }
+.wstage.is-active::before { transform: scaleX(1); }
+.wstage.is-active .kicker { color: var(--blue-3); }
+.wstage.is-active .h3 { color: var(--ink); }
+
+/* ---------- mitos ---------- */
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.vs__col .card__body { gap: 14px; padding: clamp(24px, 2.8vw, 34px); }
+.vs__title { display: flex; align-items: center; gap: 14px; font-size: 1.5rem; font-weight: 450; letter-spacing: -.025em; }
+.vs__tile--off { color: var(--ink-3); background: rgba(255, 255, 255, .04); border-color: var(--line-2); }
+.vs__col:first-child .card__desc { color: var(--ink-3); }
+.vs__col .card__desc { font-size: 1rem; max-width: 52ch; }
+.myths { margin-top: clamp(24px, 3vw, 40px); }
+.myths .row { align-items: center; }
+
+/* ---------- chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips--center { justify-content: center; max-width: 920px; margin-inline: auto; }
+.chip { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 16px; border-radius: 999px; font-size: .9375rem; line-height: 1.25; color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.chip--hot { background: rgba(255, 122, 133, .07); border-color: rgba(255, 122, 133, .3); }
+.chip--hot::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 10px var(--bad); }
+
+.trader { align-items: start; gap: clamp(24px, 4vw, 56px); }
+.trader__list { display: grid; gap: 24px; }
+.callout .h4 { color: var(--ink); }
+.callout .h4 + p { margin-top: 6px; }
+
+/* the strategy climbs, the mind knocks it back down */
+.leak { padding: clamp(16px, 2vw, 24px); }
+.leak__viz { position: relative; height: clamp(240px, 26vw, 320px); border-radius: 16px; overflow: hidden; background: radial-gradient(80% 60% at 50% 120%, rgba(42, 102, 255, .22), transparent 70%), #05080f; border: 1px solid var(--line); }
+.leak__chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.leak__grid { stroke: rgba(160, 190, 255, .07); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.leak__line { stroke: #9cc0ff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 8px rgba(77, 141, 255, .9)); }
+/* revealed left-to-right with a clip so the timing is exact at any size */
+.leak__reveal { position: absolute; inset: 0; animation: leak-draw 9s linear infinite; }
+@keyframes leak-draw { 0% { clip-path: inset(0 100% 0 0); opacity: 1; } 58%, 90% { clip-path: inset(0 0 0 0); opacity: 1; } 98%, 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+.leak__hit { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.leak__hit i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 4px rgba(255, 122, 133, .18), 0 0 14px var(--bad); }
+.leak__hit b { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); font-weight: 400; background: rgba(40, 10, 16, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.leak__hit--left b { transform: translateX(-78%); }
+.leak__hit:nth-of-type(1) { animation: leak-hit-0 9s var(--ease-out) infinite; }
+.leak__hit:nth-of-type(2) { animation: leak-hit-1 9s var(--ease-out) infinite; }
+.leak__hit:nth-of-type(3) { animation: leak-hit-2 9s var(--ease-out) infinite; }
+@keyframes leak-hit-0 { 0%, 12.5% { opacity: 0; transform: translateY(6px) scale(.9); } 16.5%, 90% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+@keyframes leak-hit-1 { 0%, 29% { opacity: 0; transform: translateY(6px) scale(.9); } 33%, 90% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+@keyframes leak-hit-2 { 0%, 44.5% { opacity: 0; transform: translateY(6px) scale(.9); } 48.5%, 90% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+.leak:not(.is-live) * { animation-play-state: paused !important; }
+
+/* ---------- terapis ---------- */
+.therapist { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.therapist__photo { max-width: 440px; margin: 0; }
+.therapist__photo img { aspect-ratio: 4 / 5; object-position: 50% 10%; }
+.therapist .tags { margin-top: 28px; }
+
+/* ---------- syarat ---------- */
+.reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); border-top: 1px solid var(--line); }
+.req { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: center; padding-block: clamp(20px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
+.req__no { font-size: 2rem; font-weight: 300; letter-spacing: -.04em; line-height: 1; color: var(--blue-3); font-variant-numeric: tabular-nums; }
+.req p { font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+.syarat__note { margin-top: clamp(24px, 3vw, 40px); max-width: 860px; }
+
+/* ---------- harga ---------- */
+.price { max-width: 460px; margin-inline: auto; }
+.price .plan__price { margin-top: 24px; }
+
+/* ---------- prosedur ---------- */
+.steps .stage { align-items: center; }
+.steps .stage__card p { margin-top: 0; font-size: 1rem; }
+.prosedur__note { margin-top: clamp(24px, 3vw, 40px); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .waves__stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wstage:nth-child(3) { border-left: 0; }
+  .wstage:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .hyp-hero .phero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; }
+  .therapist { grid-template-columns: 1fr; }
+  .therapist__photo { max-width: 340px; }
+  .reqs { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hyp-hero .phero__grid { grid-template-columns: 1fr; gap: 32px; }
+  .hyp-hero .h1 { font-size: clamp(2.75rem, 12.5vw, 4rem); }
+  .portrait { justify-self: start; max-width: none; }
+  .portrait__plate { inset: auto 14px 14px 14px; }
+  .state { grid-template-columns: 1fr; }
+  .state__rings { order: 2; width: 112px; height: 112px; }
+  .state__head { order: 1; }
+  .state__bars { order: 3; }
+  .vs { grid-template-columns: 1fr; }
+  .myths .row { grid-template-columns: 44px minmax(0, 1fr); gap: 8px 16px; }
+  .myths .row__text { grid-column: 1 / -1; }
+  .chip { font-size: .875rem; min-height: 40px; padding-inline: 14px; }
+  .req { grid-template-columns: 52px minmax(0, 1fr); }
+  .req__no { font-size: 1.625rem; }
+  .req p { font-size: 1rem; }
+  .wstage .h3 { font-size: 1.25rem; }
+  .wstage { padding: 16px; }
+}
+
+/* dock stays hidden from the closing card to the end of the page (see page script) */
+.dock.is-end { transform: translateY(140%) !important; opacity: 0 !important; pointer-events: none; }

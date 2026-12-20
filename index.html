@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- @head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030509">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/system.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- /@head -->
+  <title>NS TRADE — Your Trading Operating System</title>
+  <meta name="description" content="NS TRADE: ekosistem edukasi trading forex &amp; gold — sistem, signal, live trade 3x sehari, teknologi EA, dan framework Ternak Akun. Di bawah naungan Penasihat Berjangka berlisensi BAPPEBTI.">
+  <link rel="canonical" href="https://nst-vip.id/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="NS TRADE">
+  <meta property="og:title" content="NS TRADE — Trade with Structure. Scale with Systems.">
+  <meta property="og:description" content="Ekosistem edukasi trading: sistem, signal, live trade harian, dan teknologi. Rekam jejak Top 50 Global MQL5. Di bawah naungan Penasihat Berjangka berlisensi BAPPEBTI.">
+  <meta property="og:url" content="https://nst-vip.id/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+<body>
+  <!-- @sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"/><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"/><path d="M17.996 5.125a4 4 0 012.526 5.77"/><path d="M18 18a4 4 0 002-7.465"/><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"/><path d="M6 18a4 4 0 01-2-7.465"/><path d="M6.004 5.125a4 4 0 00-2.526 5.77"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></symbol>
+  </svg>
+  <!-- /@sprite -->
+  <!-- @nav -->
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html" aria-current="page" aria-label="NS TRADE — Home">
+        <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="28" height="28">
+        <span class="brand__name">NS TRADE</span>
+      </a>
+
+      <nav class="nav__menu" aria-label="Utama">
+        <div class="nav__group">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="dd-layanan">Layanan <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd" id="dd-layanan">
+            <a class="dd__item" href="join.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>NS TRADE VIP</b><i>Signal &amp; live trade harian</i></span></a>
+            <a class="dd__item" href="kurikulum.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg></span><span><b>Kurikulum</b><i>4 bab · 84+ subtopik dibedah</i></span></a>
+            <a class="dd__item" href="https://ternakakun.id/" target="_blank" rel="noopener"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Ternak Akun <svg class="ico ico--ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></b><i>Framework multi-akun &amp; EA</i></span></a>
+            <a class="dd__item" href="private-mentoring-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><span><b>Private Mentoring</b><i>Bimbingan 1-on-1, 5 hari</i></span></a>
+            <a class="dd__item" href="hypnotrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg></span><span><b>Hypnotrade</b><i>Psikologi &amp; mindset trading</i></span></a>
+          </div>
+        </div>
+        <div class="nav__group">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="dd-tools">Tools <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd" id="dd-tools">
+            <a class="dd__item" href="economic-calendar-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><span><b>Economic Calendar</b><i>Jadwal rilis data penting</i></span></a>
+            <a class="dd__item" href="compound-calculator-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg></span><span><b>Compound Calculator</b><i>Simulasi pertumbuhan</i></span></a>
+            <a class="dd__item" href="ketahanan.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span><b>Kalkulator Ketahanan Dana</b><i>Risk engine multi-posisi</i></span></a>
+            <a class="dd__item" href="risk-calculator.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calculator"/></svg></span><span><b>Kalkulator Risk Management</b><i>Lot &amp; zona risiko per trade</i></span></a>
+            <a class="dd__item" href="trader-journey.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Tes Level Trader</b><i>Anda di level berapa? - assessment singkat</i></span></a>
+          </div>
+        </div>
+        <div class="nav__group">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="dd-tentang">Tentang <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd" id="dd-tentang">
+            <a class="dd__item" href="track-record.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-badge-check"/></svg></span><span><b>Track Record</b><i>Rekam jejak terverifikasi</i></span></a>
+            <a class="dd__item" href="legalitas.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span><b>Legalitas</b><i>Lisensi &amp; validasi resmi</i></span></a>
+            <a class="dd__item" href="help-center.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg></span><span><b>Help Center</b><i>Jawaban resmi NS TRADE</i></span></a>
+            <a class="dd__item" href="narko-profil.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg></span><span><b>Narko Santoso's Journey</b><i>Kisah founder</i></span></a>
+            <a class="dd__item" href="nstrade-career.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span><b>Career</b><i>Gabung Core Team</i></span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm" href="join.html">Join VIP</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><span></span><span></span></button>
+      </div>
+    </div>
+
+    <div class="nav__sheet" id="menu" hidden>
+      <nav class="container" aria-label="Menu">
+        <h2>Layanan</h2>
+        <a href="join.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>NS TRADE VIP</b><i>Signal &amp; live trade harian</i></span></a>
+        <a href="kurikulum.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg></span><span><b>Kurikulum</b><i>4 bab · 84+ subtopik dibedah</i></span></a>
+        <a href="https://ternakakun.id/" target="_blank" rel="noopener"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Ternak Akun</b><i>Framework multi-akun &amp; EA</i></span></a>
+        <a href="private-mentoring-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><span><b>Private Mentoring</b><i>Bimbingan 1-on-1, 5 hari</i></span></a>
+        <a href="hypnotrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg></span><span><b>Hypnotrade</b><i>Psikologi &amp; mindset trading</i></span></a>
+        <h2>Tools</h2>
+        <a href="economic-calendar-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><span><b>Economic Calendar</b><i>Jadwal rilis data penting</i></span></a>
+        <a href="compound-calculator-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg></span><span><b>Compound Calculator</b><i>Simulasi pertumbuhan</i></span></a>
+        <a href="ketahanan.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span><b>Kalkulator Ketahanan Dana</b><i>Risk engine multi-posisi</i></span></a>
+        <a href="risk-calculator.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calculator"/></svg></span><span><b>Kalkulator Risk Management</b><i>Lot &amp; zona risiko per trade</i></span></a>
+        <a href="trader-journey.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Tes Level Trader</b><i>Anda di level berapa? - assessment singkat</i></span></a>
+        <h2>Tentang</h2>
+        <a href="track-record.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-badge-check"/></svg></span><span><b>Track Record</b><i>Rekam jejak terverifikasi</i></span></a>
+        <a href="legalitas.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span><b>Legalitas</b><i>Lisensi &amp; validasi resmi</i></span></a>
+        <a href="help-center.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg></span><span><b>Help Center</b><i>Jawaban resmi NS TRADE</i></span></a>
+        <a href="narko-profil.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg></span><span><b>Narko Santoso's Journey</b><i>Kisah founder</i></span></a>
+        <a href="nstrade-career.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span><b>Career</b><i>Gabung Core Team</i></span></a>
+        <a class="btn btn--primary btn--lg btn--block" href="join.html">Join VIP</a>
+      </nav>
+    </div>
+    <div class="nav__progress" aria-hidden="true"><span></span></div>
+  </header>
+  <!-- /@nav -->
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__copy">
+          <span class="eyebrow eyebrow--live hero-rise" data-next-session>SYSTEM ONLINE · LIVE TRADE VIA ZOOM · 06.00 · 12.00 · 19.00 WIB</span>
+          <h1 class="h1 hero-rise" id="hero-title" style="--d:80ms"><span>Trade with Structure.</span><span class="accent">Scale with Systems.</span></h1>
+          <p class="lead hero__sub hero-rise" style="--d:160ms">NS TRADE adalah ekosistem edukasi trading forex &amp; gold — sistem, signal, live trade harian, teknologi EA, dan framework Ternak Akun. Anda belajar mengeksekusi market dengan struktur dan manajemen risiko, bukan tebak-tebakan.</p>
+          <div class="hero__actions hero-rise" style="--d:240ms">
+            <a class="btn btn--primary btn--lg" href="#ecosystem">Explore the Ecosystem <svg class="ico btn__arrow btn__arrow--down" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          </div>
+          <p class="hero__note hero-rise" style="--d:300ms">Performa masa lalu bukan indikasi hasil di masa depan. Seluruh materi bersifat edukatif.</p>
+        </div>
+
+        <div class="hero__stage">
+          <div class="hero__light" aria-hidden="true"><canvas class="aurora" data-aurora data-intensity="0.92" data-height="0.96"></canvas></div>
+
+          <!-- illustrative cockpit: a chart that keeps drawing itself, with risk defined before entry -->
+          <div class="cockpit-wrap" id="cockpit" aria-hidden="true">
+            <div class="cockpit">
+              <div class="cockpit__bar">
+                <span class="cockpit__sym"><b>XAUUSD</b><i>H1</i></span>
+                <span class="status">Live trade via Zoom</span>
+                <span class="cockpit__clock" data-wib-clock>06.00 WIB</span>
+              </div>
+              <div class="cockpit__main">
+                <div class="cockpit__chart"><canvas id="chart"></canvas></div>
+                <div class="cockpit__side">
+                  <div class="cbox">
+                    <span class="cbox__k">Risk per trade</span>
+                    <span class="cbox__v">1,00<i>%</i></span>
+                    <div class="meter" style="--at:18%"><span class="meter__mark"></span></div>
+                  </div>
+                  <div class="cbox cbox--row">
+                    <div><span class="cbox__k">Lot</span><span class="cbox__v cbox__v--sm">0.20</span></div>
+                    <div><span class="cbox__k">R : R</span><span class="cbox__v cbox__v--sm">1 : 2</span></div>
+                  </div>
+                  <ul class="csess">
+                    <li data-session="0"><b>06.00</b><span>Morning Structure</span></li>
+                    <li data-session="1"><b>12.00</b><span>Midday Execution</span></li>
+                    <li data-session="2"><b>19.00</b><span>Evening / New York</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <dl class="stats hero__stats" data-reveal>
+            <div class="stat"><dt class="stat__num"><span data-count="50000" data-suffix="+">50.000+</span></dt><dd class="stat__label">Trader dalam ekosistem komunitas NS TRADE sejak 2017</dd></div>
+            <div class="stat"><dt class="stat__num">#<span data-count="27">27</span><i>/ Top 50</i></dt><dd class="stat__label">Peringkat global signal MQL5 — rekam jejak terverifikasi pihak ketiga</dd></div>
+            <div class="stat"><dt class="stat__num"><span data-count="3" data-suffix="x">3x</span><i>/ hari</i></dt><dd class="stat__label">Live trade via Zoom — belajar langsung saat market berjalan</dd></div>
+            <div class="stat"><dt class="stat__num stat__num--word">BAPPEBTI</dt><dd class="stat__label">Payung legal Penasihat Berjangka berlisensi — No. 03/BAPPEBTI/SI-PNB/07/2025</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRESS ============ -->
+    <section class="strip" aria-label="Dikenal &amp; diliput oleh">
+      <p class="strip__label">Dikenal &amp; diliput oleh</p>
+      <div class="marquee" data-marquee>
+        <ul class="marquee__track">
+          <li><a href="https://www.genpi.co/ekonomi/222148/selebgram-narko-santoso-berbagi-tips-sukses-keuangan-di-usia-muda" target="_blank" rel="noopener">GenPI.co</a></li>
+          <li><a href="https://www.liputan6.com/showbiz/read/5318372/selebgram-narko-santoso-berbagi-tips-sukses-keuangan-di-usia-muda" target="_blank" rel="noopener">Liputan6</a></li>
+          <li><a href="https://www.mql5.com/en/users/narko_santoso" target="_blank" rel="noopener">MQL5</a></li>
+          <li><a href="https://www.beritasatu.com/ekonomi/1044111/kenali-trading-komoditas-atau-forex-abalabal-ini-cirinya" target="_blank" rel="noopener">BeritaSatu</a></li>
+          <li><a href="https://www.tribunnews.com/search?q=Narko+Santoso&amp;cx=partner-pub-f6e618dd8369c4970&amp;cof=FORID%3A10&amp;ie=UTF-8&amp;siteurl=tribunnews.com#gsc.tab=0&amp;gsc.q=Narko%20Santoso&amp;gsc.page=1" target="_blank" rel="noopener">Tribunnews</a></li>
+          <li><a href="https://investor.id/money-lab/443351/strategi-ternak-akun-bawa-trader-surabaya-masuk-top-50-mql5" target="_blank" rel="noopener">Investor.id</a></li>
+          <li><a href="https://mediaindonesia.com/ekonomi/765751/sistem-ternak-akun-jadi-strategi-diversifikasi-raih-profit-konsisten" target="_blank" rel="noopener">Media Indonesia</a></li>
+          <li><a href="https://www.myfxbook.com/members/nstrade" target="_blank" rel="noopener">MyFXBook</a></li>
+          <li><a href="https://www.antaranews.com/berita/4806353/ternak-akun-solusi-cerdas-hadapi-risiko-tinggi-di-pasar-forex" target="_blank" rel="noopener">Antara News</a></li>
+          <li><a href="https://life.indozone.id/trendz/43988168/tips-sukses-selebgram-narko-santoso-mengelola-keuangan-di-usia-muda" target="_blank" rel="noopener">Indozone</a></li>
+          <li><a href="https://www.suaramerdeka.com/ekonomi/0415065658/pemuda-solo-ini-kenalkan-strategi-ternak-akun-solusi-cerdas-hadapi-risiko-tinggi-di-pasar-forex" target="_blank" rel="noopener">Suara Merdeka</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FOUNDER ============ -->
+    <section class="section" id="founder" aria-labelledby="founder-title">
+      <div class="container">
+        <div class="split founder">
+          <figure class="frame founder__photo" data-reveal="scale">
+            <img class="photo ratio-4x5" src="assets/img/narko-santoso.webp" alt="Narko Santoso - Founder &amp; CEO NS TRADE" width="900" height="1200" loading="lazy">
+          </figure>
+          <div class="split__copy">
+            <span class="eyebrow" data-reveal>Di balik sistem</span>
+            <h2 class="h2" id="founder-title" data-reveal><span>Dibangun trader,</span><span class="accent">bukan marketer.</span></h2>
+            <ul class="tags" data-reveal>
+              <li class="tag">CTA® Certified</li>
+              <li class="tag">CHt® Hypnotherapist</li>
+              <li class="tag">Founder sejak 2017</li>
+            </ul>
+            <p class="body" data-reveal>Narko Santoso mulai trading pada 2015 sambil bekerja, menekuninya penuh waktu sejak 2016, lalu membangun komunitas kecil bernama Trading Bareng NS pada 2017 - yang tumbuh menjadi NS TRADE hari ini. Sistem yang diajarkan lahir dari mejanya sendiri, termasuk <b>Metode Chartist</b> dan framework <b>Ternak Akun</b> yang membawa rekam jejak komunitas ke Top 50 global MQL5.</p>
+            <blockquote class="pull" data-reveal>"Kami tidak menjual pamer kekayaan. Kami menunjukkan sistem, rekam jejak yang bisa divalidasi, dan cara hidup trader yang sehat: disiplin, terukur, dan berkelanjutan."</blockquote>
+            <p data-reveal><a class="btn btn--ghost" href="narko-profil.html">Baca perjalanan lengkapnya <svg class="ico btn__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ECOSYSTEM ============ -->
+    <section class="section" id="ecosystem" aria-labelledby="eco-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal>Ekosistem</span>
+          <h2 class="h2" id="eco-title" data-reveal><span>Satu ekosistem.</span><span class="accent">Delapan modul yang saling terhubung.</span></h2>
+          <p class="body" data-reveal>NS TRADE bukan sekadar kursus. Setiap modul dirancang untuk menopang modul lain — dari edukasi sampai eksekusi dengan teknologi.</p>
+        </header>
+
+        <div class="bento eco">
+          <!-- 1 Education -->
+          <article class="card card--glow span-3" data-live data-reveal>
+            <div class="viz viz--tall viz-edu" aria-hidden="true">
+              <ol class="edu">
+                <li style="--i:0"><i>Bab 01</i><span></span></li>
+                <li style="--i:1"><i>Bab 02</i><span></span></li>
+                <li style="--i:2"><i>Bab 03</i><span></span></li>
+                <li style="--i:3"><i>Bab 04</i><span></span></li>
+              </ol>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+              <h3 class="h3">Education</h3>
+              <p class="card__desc">Materi terstruktur untuk semua level - 4 bab, 84+ subtopik, dari nol sampai otomatis.</p>
+              <a class="more" href="kurikulum.html">Lihat kurikulum <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 2 Signals -->
+          <article class="card card--glow span-3" data-live data-reveal style="--d:80ms">
+            <div class="viz viz--tall viz-signal" aria-hidden="true">
+              <div class="sig">
+                <div class="sig__head"><span class="sig__pulse"><svg class="ico"><use href="#i-radio"/></svg></span><b>XAUUSD</b><span class="pill pill--blue">Signal</span></div>
+                <dl class="sig__rows">
+                  <div style="--i:0"><dt>Entry</dt><dd>4055.10</dd></div>
+                  <div style="--i:1"><dt>SL</dt><dd>4050.10</dd></div>
+                  <div style="--i:2"><dt>TP</dt><dd>4065.10</dd></div>
+                </dl>
+                <div class="sig__why" style="--i:3"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
+              <h3 class="h3">Signals</h3>
+              <p class="card__desc">Signal harian lengkap dengan konteks: kenapa entry diambil, di mana risikonya.</p>
+              <a class="more" href="join.html">Gabung VIP <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 3 Live Trade -->
+          <article class="card card--glow" data-live data-reveal>
+            <div class="viz viz-day" aria-hidden="true">
+              <div class="day">
+                <div class="day__track"><span class="day__head"></span><i style="--at:25%"></i><i style="--at:50%"></i><i style="--at:79.2%"></i></div>
+                <ul class="day__times"><li style="--at:25%">06.00</li><li style="--at:50%">12.00</li><li style="--at:79.2%">19.00</li></ul>
+              </div>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span>
+              <h3 class="h3">Live Trade</h3>
+              <p class="card__desc">Tiga sesi Zoom setiap hari - praktik langsung saat market berjalan.</p>
+              <a class="more" href="#live">Lihat jadwal <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 4 Risk -->
+          <article class="card card--glow" data-live data-reveal style="--d:80ms">
+            <div class="viz viz-risk" aria-hidden="true">
+              <div class="riskv">
+                <div class="riskv__num"><b>1</b><i>% risk</i></div>
+                <div class="meter"><span class="meter__mark"></span></div>
+                <div class="meter__scale"><span>Low risk</span><span>Aman</span><span>High risk</span></div>
+              </div>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+              <h3 class="h3">Risk Management</h3>
+              <p class="card__desc">Disiplin risiko sebagai fondasi: lot terukur, batas kerugian, aturan berhenti.</p>
+              <a class="more" href="risk-calculator.html">Buka kalkulator <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 5 EA -->
+          <article class="card card--glow" data-live data-reveal style="--d:160ms">
+            <div class="viz viz-ea" aria-hidden="true">
+              <ul class="ea">
+                <li style="--i:0"><b>D1</b><span></span><svg class="ico"><use href="#i-check"/></svg></li>
+                <li style="--i:1"><b>H4</b><span></span><svg class="ico"><use href="#i-check"/></svg></li>
+                <li style="--i:2"><b>H1</b><span></span><svg class="ico"><use href="#i-check"/></svg></li>
+                <li class="ea__out" style="--i:3"><svg class="ico"><use href="#i-cpu"/></svg><b>EA</b><em>ATR</em></li>
+              </ul>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+              <h3 class="h3">EA &amp; Automation</h3>
+              <p class="card__desc">Expert Advisor dengan filter multi-timeframe dan manajemen risiko berbasis ATR.</p>
+              <a class="more" href="https://ternakakun.id/" target="_blank" rel="noopener">Pelajari <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 6 Multi-Account -->
+          <article class="card card--glow" data-live data-reveal>
+            <div class="viz viz-multi" aria-hidden="true">
+              <svg class="multi" viewBox="0 0 280 180" fill="none">
+                <path class="multi__l" d="M140 40 C140 90 50 80 50 132"/><path class="multi__l" d="M140 40 C140 90 110 86 110 132"/>
+                <path class="multi__l" d="M140 40 C140 90 170 86 170 132"/><path class="multi__l" d="M140 40 C140 90 230 80 230 132"/>
+              </svg>
+              <span class="multi__core"><svg class="ico"><use href="#i-wallet"/></svg></span>
+              <span class="multi__acc" style="--x:17.9%;--i:0">01</span><span class="multi__acc" style="--x:39.3%;--i:1">02</span>
+              <span class="multi__acc" style="--x:60.7%;--i:2">03</span><span class="multi__acc" style="--x:82.1%;--i:3">04</span>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <h3 class="h3">Multi-Account</h3>
+              <p class="card__desc">Framework Ternak Akun: pemisahan risiko dan workflow eksekusi lintas akun.</p>
+              <a class="more" href="#ternak">Lihat framework <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 7 Market Intelligence -->
+          <article class="card card--glow" data-live data-reveal style="--d:80ms">
+            <div class="viz viz-intel" aria-hidden="true">
+              <ul class="intel">
+                <li style="--i:0"><i></i><span style="--w:74%"></span></li>
+                <li class="is-key" style="--i:1"><i></i><span style="--w:58%"></span><b>CPI</b></li>
+                <li style="--i:2"><i></i><span style="--w:82%"></span></li>
+                <li class="is-key" style="--i:3"><i></i><span style="--w:46%"></span><b>FOMC</b></li>
+                <li style="--i:4"><i></i><span style="--w:66%"></span></li>
+              </ul>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-newspaper"/></svg></span>
+              <h3 class="h3">Market Intelligence</h3>
+              <p class="card__desc">Berita, kalender ekonomi, dan data makro diringkas jadi konteks yang relevan.</p>
+              <a class="more" href="economic-calendar-nstrade.html">Kalender ekonomi <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <!-- 8 Systems & Psychology -->
+          <article class="card card--glow" data-live data-reveal style="--d:160ms">
+            <div class="viz viz-sys" aria-hidden="true">
+              <div class="sys">
+                <span class="sys__core"><svg class="ico"><use href="#i-brain"/></svg></span>
+                <i style="--a:0deg;--i:0">1</i><i style="--a:60deg;--i:1">2</i><i style="--a:120deg;--i:2">3</i>
+                <i style="--a:180deg;--i:3">4</i><i style="--a:240deg;--i:4">5</i><i style="--a:300deg;--i:5">6</i>
+              </div>
+            </div>
+            <div class="card__body">
+              <span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg></span>
+              <h3 class="h3">Systems &amp; Psychology</h3>
+              <p class="card__desc">Enam sistem trading yang diajarkan, plus pembenahan psikologi lewat Hypnotrade.</p>
+              <a class="more" href="hypnotrade.html">Hypnotrade <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE ============ -->
+    <section class="section" id="live" aria-labelledby="live-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal>Live execution</span>
+          <h2 class="h2" id="live-title" data-reveal>Masuk ke <span class="accent" style="display:inline">cockpit live trade.</span></h2>
+          <p class="body" data-reveal>Tiga sesi terjadwal setiap hari via Zoom, plus sesi khusus news. Anda melihat cara membaca market, menimbang risiko, dan mengeksekusi — secara langsung, dipandu mentor.</p>
+        </header>
+
+        <div class="grid grid--4 sessions">
+          <article class="card sess" data-session="0" data-reveal>
+            <div class="card__body">
+              <div class="sess__top"><span class="kicker kicker--muted">Session 01</span><span class="pill pill--ok sess__next"><span class="dot"></span>Berikutnya</span></div>
+              <p class="sess__time">06.00</p>
+              <h3 class="h3">Morning Structure</h3>
+              <p class="card__desc">Mapping struktur market pagi, level kunci XAUUSD &amp; forex, dan rencana harian.</p>
+            </div>
+          </article>
+          <article class="card sess" data-session="1" data-reveal style="--d:80ms">
+            <div class="card__body">
+              <div class="sess__top"><span class="kicker kicker--muted">Session 02</span><span class="pill pill--ok sess__next"><span class="dot"></span>Berikutnya</span></div>
+              <p class="sess__time">12.00</p>
+              <h3 class="h3">Midday Execution</h3>
+              <p class="card__desc">Eksekusi dan manajemen posisi menjelang sesi London — praktik langsung di market berjalan.</p>
+            </div>
+          </article>
+          <article class="card sess" data-session="2" data-reveal style="--d:160ms">
+            <div class="card__body">
+              <div class="sess__top"><span class="kicker kicker--muted">Session 03</span><span class="pill pill--ok sess__next"><span class="dot"></span>Berikutnya</span></div>
+              <p class="sess__time">19.00</p>
+              <h3 class="h3">Evening / New York</h3>
+              <p class="card__desc">Sesi volatilitas tinggi: membaca reaksi market NY dan disiplin menutup hari.</p>
+            </div>
+          </article>
+          <article class="card sess sess--news" data-reveal style="--d:240ms">
+            <div class="card__body">
+              <div class="sess__top"><span class="kicker kicker--muted">News event</span></div>
+              <p class="sess__time sess__time--sm">CPI · NFP · FOMC</p>
+              <h3 class="h3">News Reaction Lab</h3>
+              <p class="card__desc">Belajar bagaimana market bereaksi terhadap data besar — dan kapan sebaiknya tidak trading.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="frame live__video" data-reveal="scale">
+          <iframe class="ratio-16x9" src="https://www.youtube-nocookie.com/embed/rKmQ8VzWiBw?playsinline=1&amp;rel=0&amp;modestbranding=1" title="Cuplikan sesi live trade NS TRADE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TERNAK AKUN ============ -->
+    <section class="section" id="ternak" aria-labelledby="ternak-title">
+      <div class="section__glow section__glow--right" aria-hidden="true"></div>
+      <div class="container">
+        <div class="split ternak">
+          <div class="split__copy">
+            <span class="eyebrow" data-reveal>Multi-account framework</span>
+            <h2 class="h2" id="ternak-title" data-reveal><span>Ternak akun,</span><span class="accent">satu portofolio, banyak mesin</span></h2>
+            <p class="body" data-reveal>Ternak Akun adalah framework multi-akun terstruktur: memisahkan risiko, mendiversifikasi eksekusi lewat beberapa sistem dan instrumen, dan membangun workflow trading yang lebih rapi — dengan cara berpikir portofolio dan cashflow.</p>
+            <ul class="checklist" data-reveal>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Pemisahan risiko per akun</b> — satu akun bermasalah tidak menyeret seluruh modal.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Diversifikasi strategi &amp; instrumen</b> — trend-following, scalping, dan EA berjalan di jalur berbeda.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Psikologi lebih terjaga</b> — keputusan mengikuti sistem, bukan emosi satu posisi.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Framework, bukan jaminan profit</b> — hasil tetap bergantung pada disiplin dan kondisi market.</span></li>
+            </ul>
+            <p data-reveal><a class="btn btn--ghost" href="https://ternakakun.id/" target="_blank" rel="noopener">Pelajari Ternak Akun <svg class="ico btn__arrow btn__arrow--up" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p>
+          </div>
+
+          <figure class="card card--glow port" data-live data-reveal="scale">
+            <div class="port__head"><span class="kicker">Struktur portofolio</span><span class="status">4 akun</span></div>
+            <div class="port__viz" aria-hidden="true">
+              <span class="port__cap"><svg class="ico"><use href="#i-wallet"/></svg></span>
+              <svg class="port__lines" viewBox="0 0 400 90" preserveAspectRatio="none" fill="none">
+                <path d="M200 0 C200 52 50 36 50 90"/><path d="M200 0 C200 52 150 44 150 90"/>
+                <path d="M200 0 C200 52 250 44 250 90"/><path d="M200 0 C200 52 350 36 350 90"/>
+              </svg>
+              <ul class="port__accs">
+                <li style="--i:0"><i>ACC 01</i><svg viewBox="0 0 80 36" fill="none" preserveAspectRatio="none"><path d="M0 30 L12 26 L22 28 L34 18 L46 20 L58 10 L68 12 L80 4"/></svg><b class="is-up"><svg class="ico"><use href="#i-trending-up"/></svg></b></li>
+                <li style="--i:1"><i>ACC 02</i><svg viewBox="0 0 80 36" fill="none" preserveAspectRatio="none"><path d="M0 28 L10 30 L22 22 L32 24 L44 14 L56 16 L68 8 L80 9"/></svg><b class="is-up"><svg class="ico"><use href="#i-trending-up"/></svg></b></li>
+                <li style="--i:2"><i>ACC 03</i><svg viewBox="0 0 80 36" fill="none" preserveAspectRatio="none"><path d="M0 32 L14 24 L24 26 L36 20 L48 12 L58 15 L70 6 L80 7"/></svg><b class="is-up"><svg class="ico"><use href="#i-trending-up"/></svg></b></li>
+                <li style="--i:3"><i>ACC 04</i><svg viewBox="0 0 80 36" fill="none" preserveAspectRatio="none"><path d="M0 18 L12 20 L24 16 L36 21 L48 17 L60 20 L70 17 L80 19"/></svg><b class="is-flat"><svg class="ico"><use href="#i-minus"/></svg></b></li>
+              </ul>
+            </div>
+            <figcaption class="port__cap-text">Modal dipecah ke beberapa akun dengan strategi berbeda. Risiko dipisah, eksekusi didiversifikasi, dan performa dibaca sebagai satu portofolio - bukan satu akun tunggal.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKET INTELLIGENCE ============ -->
+    <section class="section" id="intelligence" aria-labelledby="intel-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal>Market intelligence</span>
+          <h2 class="h2" id="intel-title" data-reveal><span>Market bergerak cepat.</span><span class="accent">Kami mengubahnya jadi konteks.</span></h2>
+          <p class="body" data-reveal>NS TRADE menyusun arus informasi — berita, kalender ekonomi, data makro — menjadi konteks market yang terstruktur, supaya Anda paham apa yang penting sebelum mengambil keputusan.</p>
+        </header>
+
+        <div class="grid grid--3 intel-grid">
+          <article class="card card--glow" data-live data-reveal>
+            <div class="viz viz-cal" aria-hidden="true">
+              <ul class="cal">
+                <li style="--i:0">CPI</li><li style="--i:1">NFP</li><li style="--i:2">FOMC</li><li style="--i:3">PCE</li><li style="--i:4">GDP</li>
+              </ul>
+            </div>
+            <div class="card__body">
+              <span class="kicker">Macro calendar</span>
+              <h3 class="h3">Kalender Ekonomi Terkurasi</h3>
+              <p class="card__desc">Event yang benar-benar menggerakkan XAUUSD dan forex, ditandai jauh sebelum rilis.</p>
+            </div>
+          </article>
+          <article class="card card--glow" data-live data-reveal style="--d:80ms">
+            <div class="viz viz-pipe" aria-hidden="true">
+              <div class="pipe">
+                <ul class="pipe__in"><li></li><li></li><li></li><li></li><li></li></ul>
+                <span class="pipe__ai"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+                <ul class="pipe__out"><li></li><li></li></ul>
+              </div>
+            </div>
+            <div class="card__body">
+              <span class="kicker">News pipeline</span>
+              <h3 class="h3">Ringkasan Berita Terstruktur</h3>
+              <p class="card__desc">Arus berita global disaring dan dirangkum dengan bantuan AI menjadi poin yang relevan untuk trader — dalam bahasa Indonesia, tanpa noise.</p>
+            </div>
+          </article>
+          <article class="card card--glow" data-live data-reveal style="--d:160ms">
+            <div class="viz viz-brief" aria-hidden="true">
+              <ul class="brief">
+                <li style="--i:0"><b>Daily</b><span><i style="--w:92%"></i><i style="--w:64%"></i></span></li>
+                <li style="--i:1"><b>H4</b><span><i style="--w:78%"></i><i style="--w:88%"></i></span></li>
+                <li style="--i:2"><b>H1</b><span><i style="--w:86%"></i><i style="--w:52%"></i></span></li>
+              </ul>
+            </div>
+            <div class="card__body">
+              <span class="kicker">Context brief</span>
+              <h3 class="h3">Analisa Naratif per Timeframe</h3>
+              <p class="card__desc">Konteks Daily, H4, dan H1 dalam format naratif — bukan sekadar garis di chart, tapi alasan di baliknya.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="callout intel-note" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>AI dan data membantu menyusun konteks — bukan memprediksi market. Keputusan akhir selalu ada pada trader, dengan manajemen risiko masing-masing.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ TECHNOLOGY ============ -->
+    <section class="section" id="technology" aria-labelledby="tech-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="eyebrow" data-reveal>System &amp; technology</span>
+            <h2 class="h2" id="tech-title" data-reveal>Infrastruktur di balik <span class="accent" style="display:inline">eksekusi yang disiplin.</span></h2>
+          </div>
+          <p class="body" data-reveal>Teknologi di NS TRADE punya satu tugas: membuat eksekusi lebih konsisten dan risiko lebih terkontrol.</p>
+        </header>
+
+        <ol class="rows mods">
+          <li class="row" data-reveal><span class="row__no">MOD 01</span><h3 class="row__title"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg>EA Ecosystem</h3><p class="row__text">Expert Advisor dengan filter multi-timeframe dan manajemen risiko berbasis ATR — dikembangkan dan diuji internal.</p></li>
+          <li class="row" data-reveal><span class="row__no">MOD 02</span><h3 class="row__title"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>VPS &amp; Uptime Support</h3><p class="row__text">Panduan setup VPS agar sistem berjalan stabil 24/5 tanpa bergantung pada laptop pribadi.</p></li>
+          <li class="row" data-reveal><span class="row__no">MOD 03</span><h3 class="row__title"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg>Signal Infrastructure</h3><p class="row__text">Distribusi signal harian yang rapi, terdokumentasi, dan bisa diaudit ulang oleh member.</p></li>
+          <li class="row" data-reveal><span class="row__no">MOD 04</span><h3 class="row__title"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg>Portfolio Monitoring</h3><p class="row__text">Budaya tracking: balance vs equity, drawdown, dan profit factor dibaca sebagai satu kesatuan.</p></li>
+          <li class="row" data-reveal><span class="row__no">MOD 05</span><h3 class="row__title"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>Risk-Control Dashboard</h3><p class="row__text">Circuit breaker, batas lot, dan aturan berhenti — karena bertahan lebih penting daripada menang cepat.</p></li>
+          <li class="row" data-reveal><span class="row__no">MOD 06</span><h3 class="row__title"><svg class="ico" aria-hidden="true"><use href="#i-workflow"/></svg>Multi-Account Workflow</h3><p class="row__text">Workflow Ternak Akun: pemisahan strategi, alokasi risiko, dan review berkala per akun.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="section__glow section__glow--center" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head section__head--center">
+          <span class="eyebrow" data-reveal>Trader journey</span>
+          <h2 class="h2" id="journey-title" data-reveal>Dari penasaran <span class="accent" style="display:inline">sampai scale dengan sistem.</span></h2>
+          <p class="body" data-reveal>Tidak ada lompatan ajaib. Yang ada lima tahap yang bisa ditempuh siapa pun dengan disiplin.</p>
+        </header>
+
+        <ol class="timeline timeline--alt" data-timeline>
+          <li class="timeline__line" aria-hidden="true"><span></span></li>
+          <li class="stage" data-reveal><span class="stage__node">01</span><div class="stage__card"><h3 class="stage__title">Mengenal NS TRADE</h3><p>Anda menemukan komunitas ini — mulai dari konten, media, atau rekomendasi trader lain.</p></div></li>
+          <li class="stage" data-reveal><span class="stage__node">02</span><div class="stage__card"><h3 class="stage__title">Belajar Fondasi</h3><p>Struktur market, manajemen risiko, dan psikologi trading — dijelaskan langkah demi langkah, dari nol.</p></div></li>
+          <li class="stage" data-reveal><span class="stage__node">03</span><div class="stage__card"><h3 class="stage__title">Membangun Konsistensi</h3><p>Ikut live trade harian, mengeksekusi dengan jurnal, dan mengevaluasi hasil bersama komunitas.</p></div></li>
+          <li class="stage" data-reveal><span class="stage__node">04</span><div class="stage__card"><h3 class="stage__title">Eksekusi dengan Sistem</h3><p>Beralih dari keputusan impulsif ke sistem terstruktur: rules jelas, risk per trade terukur.</p></div></li>
+          <li class="stage" data-reveal><span class="stage__node">05</span><div class="stage__card"><h3 class="stage__title">Scale dengan Teknologi &amp; Multi-Account</h3><p>Menggunakan EA, workflow Ternak Akun, dan cara berpikir portofolio untuk mengelola eksekusi dalam skala lebih besar.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROOF ============ -->
+    <section class="section" id="proof" aria-labelledby="proof-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal>Portfolio culture</span>
+          <h2 class="h2" id="proof-title" data-reveal>Rekam jejak yang <span class="accent" style="display:inline">terdokumentasi</span> — bukan screenshot profit.</h2>
+          <p class="body" data-reveal>Di NS TRADE, kredibilitas dibangun lewat budaya pelaporan yang transparan dan bisa diverifikasi pihak ketiga.</p>
+        </header>
+
+        <div class="proof">
+          <article class="card card--hi proofcard" data-live data-reveal>
+            <svg class="proofcard__curve" viewBox="0 0 600 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <defs><linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d8dff" stop-opacity=".38"/><stop offset="1" stop-color="#4d8dff" stop-opacity="0"/></linearGradient></defs>
+              <path class="proofcard__area" d="M0 204 C40 200 60 190 96 186 S150 178 180 160 S228 164 262 138 S318 128 348 104 S410 100 438 70 S500 58 528 36 S576 24 600 12 L600 220 L0 220 Z" fill="url(#curve-fill)"/>
+              <path class="proofcard__line" pathLength="1" d="M0 204 C40 200 60 190 96 186 S150 178 180 160 S228 164 262 138 S318 128 348 104 S410 100 438 70 S500 58 528 36 S576 24 600 12"/>
+            </svg>
+            <div class="card__body">
+              <span class="kicker">MQL5 global rank · Verified track record</span>
+              <p class="proofcard__rank"><span>#<span data-count="27">27</span></span><span class="pill pill--blue">Top 50</span></p>
+              <dl class="kv proofcard__kv" style="--cols:3">
+                <div><dd><span data-count="15546" data-suffix="%">15.546%</span></dd><dt>Pertumbuhan</dt></div>
+                <div><dd><span data-count="82" data-suffix="%">82%</span></dd><dt>Win rate</dt></div>
+                <div><dd>18.18</dd><dt>Profit factor</dt></div>
+              </dl>
+              <p class="fineprint">Data: akun signal MQL5 terverifikasi · Performa masa lalu bukan jaminan hasil di masa depan</p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal style="--d:100ms">
+            <div class="card__body proofcard__principles">
+              <span class="kicker">Prinsip</span>
+              <ul class="checklist">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Documented trading journey</b> — perjalanan trading tercatat, bukan klaim kosong.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Portfolio tracking</b> — equity, drawdown, dan risiko dibaca bersama, bukan profit saja.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>System-based execution</b> — setiap hasil lahir dari aturan yang bisa diulang.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Performa selalu dievaluasi bersama risikonya.</b></span></li>
+              </ul>
+              <a class="more" href="track-record.html">Track Record <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="section" id="tim" aria-labelledby="tim-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="eyebrow" data-reveal>Tim mentor</span>
+            <h2 class="h2" id="tim-title" data-reveal><span>Orang-orang di balik</span><span class="accent">setiap sesi belajar.</span></h2>
+          </div>
+          <p class="body" data-reveal>Bukan satu nama dengan banyak akun anonim. Setiap sesi live, analisa, dan materi punya penanggung jawab yang bisa Anda kenali namanya.</p>
+        </header>
+
+        <div class="grid grid--4 team">
+          <article class="card person" data-reveal>
+            <div class="person__photo"><img class="photo" src="assets/img/pak-narko.webp" alt="Narko Santoso" width="600" height="600" loading="lazy"></div>
+            <div class="person__body">
+              <h3 class="person__name">Narko Santoso</h3>
+              <p class="person__role">Founder &amp; CEO · Educator</p>
+              <ul class="tags"><li class="tag">CTA®</li><li class="tag">CHt®</li></ul>
+              <p>Trader sejak 2015, membangun komunitas sejak 2017. Pencipta Metode Chartist. Membawakan <b>Market Projection</b> dan program Hypnotrade untuk psikologi trading.</p>
+              <a class="more" href="narko-profil.html">Profil lengkap <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+          <article class="card person" data-reveal style="--d:80ms">
+            <div class="person__photo"><img class="photo" src="assets/img/pak-ade.webp" alt="Ade Lie" width="600" height="600" loading="lazy"></div>
+            <div class="person__body">
+              <h3 class="person__name">Ade Lie</h3>
+              <p class="person__role">Head Research &amp; Analyst</p>
+              <ul class="tags"><li class="tag">CTA®</li><li class="tag">“Panglima Lie”</li></ul>
+              <p>Memimpin riset dan analisa harian NS TRADE - analisa yang sampai ke member lahir dari mejanya. Membawakan sesi <b>Market Conqueror</b> bersama pasukan #PANGLIE.</p>
+            </div>
+          </article>
+          <article class="card person" data-reveal style="--d:160ms">
+            <div class="person__photo"><img class="photo" src="assets/img/pak-anton.webp" alt="Anton Rex" width="600" height="600" loading="lazy"></div>
+            <div class="person__body">
+              <h3 class="person__name">Anton Rex</h3>
+              <p class="person__role">Fundamental Analyst</p>
+              <ul class="tags"><li class="tag">“Prof. Rex”</li></ul>
+              <p>Membedah berita dan data ekonomi - NFP, CPI, FOMC - menjadi konteks yang bisa dipakai trader. Memimpin <b>Fundamental Breakdown</b> &amp; <b>News Reaction Lab</b>.</p>
+            </div>
+          </article>
+          <article class="card person" data-reveal style="--d:240ms">
+            <div class="person__photo"><img class="photo" src="assets/img/pak-cahya.webp" alt="Agustinus Cahya" width="600" height="600" loading="lazy"></div>
+            <div class="person__body">
+              <h3 class="person__name">Agustinus Cahya</h3>
+              <p class="person__role">Tim Teknis Ternak Akun</p>
+              <ul class="tags"><li class="tag">EA &amp; Multi-Account</li></ul>
+              <p>Pendampingan teknis framework Ternak Akun: setup Expert Advisor, pengaturan multi-akun, dan workflow eksekusi yang rapi untuk member.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PATHS ============ -->
+    <section class="section" id="jalur" aria-labelledby="jalur-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal>Pilih jalur Anda</span>
+          <h2 class="h2" id="jalur-title" data-reveal>Empat pintu masuk <span class="accent" style="display:inline">ke ekosistem.</span></h2>
+        </header>
+
+        <div class="grid grid--2 doors">
+          <a class="card card--glow door" href="join.html" data-live data-reveal>
+            <div class="card__body">
+              <span class="tile tile--lg"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span>
+              <h3 class="h3">NS TRADE VIP</h3>
+              <p class="card__desc">Grup VIP berisi signal, analisa harian, dan live trade 3x sehari bareng tim. Cocok untuk yang mau langsung praktik di market.</p>
+              <span class="more">Gabung VIP <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card card--glow door" href="https://ternakakun.id/" target="_blank" rel="noopener" data-live data-reveal style="--d:80ms">
+            <div class="card__body">
+              <span class="tile tile--lg"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <h3 class="h3">Ternak Akun</h3>
+              <p class="card__desc">Framework diversifikasi multi-akun dengan EA dan manajemen risiko terstruktur — untuk workflow yang lebih stabil dan psikologi terjaga.</p>
+              <span class="more">Pelajari Ternak Akun <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card card--glow door" href="private-mentoring-nstrade.html" data-live data-reveal>
+            <div class="card__body">
+              <span class="tile tile--lg"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
+              <h3 class="h3">Private Mentoring</h3>
+              <p class="card__desc">Bimbingan privat 1-on-1 selama 5 hari bersama tim NS TRADE. Paket lengkap dengan garansi sesuai ketentuan.</p>
+              <span class="more">Lihat Private Mentoring <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card card--glow door" href="hypnotrade.html" data-live data-reveal style="--d:80ms">
+            <div class="card__body">
+              <span class="tile tile--lg"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg></span>
+              <h3 class="h3">Hypnotrade</h3>
+              <p class="card__desc">Bereskan akar masalah psikologi trading — takut, serakah, balas dendam — bersama Narko Santoso (CHt®).</p>
+              <span class="more">Lihat Hypnotrade <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIAL ============ -->
+    <section class="section section--line" id="testimoni" aria-labelledby="testi-title">
+      <div class="section__glow section__glow--right" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal>Testimoni member</span>
+          <h2 class="h2" id="testi-title" data-reveal><span>Bukan cerita kami.</span><span class="accent">Cerita mereka.</span></h2>
+          <p class="body" data-reveal>Satu suara dari member NS TRADE Community yang bersedia membagikan pengalamannya — apa adanya, dengan izin dari yang bersangkutan.</p>
+        </header>
+
+        <div class="testi">
+          <figure class="frame testi__photo" data-reveal="scale">
+            <img class="photo" src="assets/img/testi1.webp" alt="Djibril - member NS TRADE Community" width="900" height="1600" loading="lazy" decoding="async">
+          </figure>
+          <figure class="card testi__card" data-reveal style="--d:100ms">
+            <div class="card__body">
+              <div class="testi__stars" role="img" aria-label="5 dari 5 bintang">
+                <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>
+              </div>
+              <blockquote class="testi__text">
+                <p>Selama bergabung di NS TRADE Community, saya mendapatkan pengalaman yang sangat berbeda. Bukan hanya soal mendapatkan arahan dalam trading, tapi saya juga belajar bagaimana memahami market, mengatur risiko, dan yang paling penting membangun disiplin dalam mengambil keputusan.</p>
+                <p>Saya sangat terbantu dengan adanya live trade, sharing analisa, dan edukasi dari tim NS TRADE. Komunitasnya juga aktif dan suasananya sangat mendukung untuk terus belajar.</p>
+                <p>Buat saya, NS TRADE bukan sekadar tempat mencari entry, tapi tempat untuk belajar menjadi trader yang lebih disiplin dan konsisten. Yang dimana sesuai dengan motto NS TRADE yaitu consistent, anytime, anywhere.</p>
+                <p>Terima kasih NS TRADE Community!</p>
+              </blockquote>
+              <figcaption class="testi__by"><span class="avatar">D</span><span><b>Djibril</b><i>Member NS TRADE Community</i></span></figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq__grid">
+          <div class="faq__copy">
+            <span class="eyebrow" data-reveal>FAQ</span>
+            <h2 class="h2" id="faq-title" data-reveal>Pertanyaan yang <span class="accent">sering ditanya.</span></h2>
+            <a class="more" href="help-center.html" data-reveal>Help Center <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="faq__list" data-accordion data-reveal>
+            <div class="qa is-open"><h3><button class="qa__q" type="button" aria-expanded="true">Apa itu NS TRADE?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>NS TRADE adalah platform edukasi pasar dan komunitas trading: sistem, signal, live trade 3x sehari via Zoom, dan jaringan 50.000+ trader. Dipimpin Narko Santoso (CTA®, CHt®), berjalan di bawah payung badan hukum Penasihat Berjangka yang berlisensi BAPPEBTI.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Saya pemula, apakah cocok ikut?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Cocok. Banyak member memulai dari nol. Anda bisa mulai dari grup VIP untuk belajar signal &amp; live trade harian, atau lewat Private Mentoring untuk bimbingan privat yang lebih intensif. Semua dijelaskan langkah demi langkah.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Apa itu sistem Ternak Akun?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Ternak Akun adalah framework diversifikasi multi-akun dengan EA (robot trading), dirancang untuk pemisahan risiko dan workflow eksekusi yang lebih terstruktur. Penjelasan lengkap, paket, dan harga ada di halaman Ternak Akun.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Jam berapa live trade-nya?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Live trade berlangsung 3x setiap hari via Zoom: pukul 06.00, 12.00, dan 19.00 WIB. Anggota komunitas bisa ikut menyaksikan dan belajar langsung saat market berjalan.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Apakah ada jaminan profit?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Tidak. Trading mengandung risiko dan hasil tiap orang berbeda. NS TRADE fokus pada edukasi, sistem, dan disiplin — bukan menjanjikan keuntungan pasti. Seluruh konten bersifat edukatif, bukan saran investasi atau jaminan hasil.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Apakah NS TRADE broker atau menerima titip dana?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Bukan. NS TRADE bukan broker dan tidak menghimpun atau mengelola dana klien. Fokus kami adalah edukasi, sistem, signal, teknologi, dan pendampingan workflow trading. Akun dan dana sepenuhnya di tangan Anda.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Bagaimana cara mulai gabung?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Klik "Gabung Grup VIP" untuk masuk komunitas, atau "Tanya Tim NS TRADE" lewat Telegram kalau masih ingin bertanya dulu sebelum memutuskan. Tim akan membantu mengarahkan sesuai kebutuhan Anda.</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="closing" id="mulai" aria-labelledby="mulai-title">
+      <div class="container">
+        <div class="closing__card" data-reveal="scale">
+          <canvas class="aurora closing__aurora" data-aurora data-intensity="0.74" data-height="0.86" data-seed="7.3" data-speed="0.8" aria-hidden="true"></canvas>
+          <div class="closing__shade" aria-hidden="true"></div>
+          <div class="closing__copy">
+            <span class="eyebrow">Mulai</span>
+            <h2 class="h2" id="mulai-title"><span>Start with Structure.</span><span class="accent">Grow with Systems.</span></h2>
+            <p class="lead">Gabung ekosistem NS TRADE — atau tanya dulu ke tim kalau masih ragu mau mulai dari mana.</p>
+            <div class="closing__actions">
+              <a class="btn btn--primary btn--lg" href="https://nanya.online/telens" target="_blank" rel="noopener">Tanya Tim NS TRADE <svg class="ico btn__arrow btn__arrow--up" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- @footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="NS TRADE — Home">
+            <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="28" height="28" loading="lazy">
+            <span class="brand__name">NS TRADE</span>
+          </a>
+          <a class="btn btn--ghost btn--sm" href="https://access.nst-idn.com/member-area/login/" target="_blank" rel="noopener">Login <svg class="ico btn__arrow btn__arrow--up" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <nav class="footer__col" aria-label="Layanan">
+          <h2>Layanan</h2>
+          <a href="join.html">NS TRADE VIP</a>
+          <a href="kurikulum.html">Kurikulum</a>
+          <a href="https://ternakakun.id/" target="_blank" rel="noopener">Ternak Akun</a>
+          <a href="private-mentoring-nstrade.html">Private Mentoring</a>
+          <a href="hypnotrade.html">Hypnotrade</a>
+        </nav>
+        <nav class="footer__col" aria-label="Tools">
+          <h2>Tools</h2>
+          <a href="economic-calendar-nstrade.html">Economic Calendar</a>
+          <a href="compound-calculator-nstrade.html">Compound Calculator</a>
+          <a href="ketahanan.html">Kalkulator Ketahanan Dana</a>
+          <a href="risk-calculator.html">Kalkulator Risk Management</a>
+          <a href="trader-journey.html">Tes Level Trader</a>
+        </nav>
+        <nav class="footer__col" aria-label="Tentang">
+          <h2>Tentang</h2>
+          <a href="index.html">Home</a>
+          <a href="track-record.html">Track Record</a>
+          <a href="legalitas.html">Legalitas</a>
+          <a href="help-center.html">Help Center</a>
+          <a href="narko-profil.html">Narko Santoso's Journey</a>
+          <a href="nstrade-career.html">Career</a>
+        </nav>
+      </div>
+
+      <div class="footer__legal">
+        <p><b>Legal</b> : <b>PT. Nusantara Sentosa Teknologi (NIB 1402220076881)</b> adalah entitas teknologi dan operasional dalam ekosistem <b>NS TRADE</b>, yang berada di bawah naungan badan hukum yang didirikan berdasarkan hukum Republik Indonesia dan telah memiliki izin sebagai <b>Penasihat Berjangka</b> dari <b>BAPPEBTI</b> dengan No. <b>03/BAPPEBTI/SI-PNB/07/2025</b>. Ruang lingkup kegiatannya meliputi edukasi perdagangan berjangka, pemberian nasihat pasar, serta layanan sistem, teknologi, dan komunitas dalam ekosistem NS TRADE.</p>
+        <p><b>PT. Nusantara Sentosa Teknologi</b> berfokus pada pengembangan teknologi, operasional, serta layanan pendukung dalam ekosistem NS TRADE. NS TRADE <b>bukan broker atau pialang berjangka</b>, tidak menghimpun, menerima titipan, maupun mengelola dana nasabah, serta tidak menawarkan produk investasi dalam bentuk apa pun.</p>
+        <p><b>Risk Warning:</b> Trading produk ber-leverage seperti forex, gold, dan instrumen derivatif lainnya memiliki tingkat risiko tinggi terhadap modal Anda dan belum tentu sesuai untuk semua orang. Pastikan Anda memahami sepenuhnya risiko yang ada, mempertimbangkan tujuan keuangan serta tingkat pengalaman Anda sebelum trading, dan bila perlu carilah nasihat independen. Seluruh konten NS TRADE bersifat edukatif semata dan bukan merupakan saran investasi, jaminan profit, atau ajakan finansial. Baca selengkapnya di <a href="legalitas.html">halaman Legalitas</a>.</p>
+      </div>
+      <p class="footer__copy">Copyright © 2026 NS TRADE - All Rights Reserved.</p>
+    </div>
+  </footer>
+  <!-- /@footer -->
+
+  <div class="dock" data-dock aria-hidden="true">
+    <a class="btn btn--primary btn--block" href="join.html" tabindex="-1">Join VIP <svg class="ico btn__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div>
+
+  <!-- @scripts -->
+  <script src="assets/js/aurora.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <!-- /@scripts -->
+  <script src="assets/js/pages/home.js" defer></script>
+</body>
+</html>

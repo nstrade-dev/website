@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- @head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030509">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/system.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- /@head -->
+  <title>Kalkulator Risk Management — Lot, Modal &amp; Zona Risiko | NS TRADE</title>
+  <meta name="description" content="Hitung lot yang tepat dari modal, risk % per trade, dan stop loss — atau sebaliknya: modal minimal untuk lot yang Anda inginkan. Lengkap dengan klasifikasi Low Risk / Aman / High Risk.">
+  <link rel="canonical" href="https://nst-vip.id/risk-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="NS TRADE">
+  <meta property="og:title" content="Kalkulator Risk Management NS TRADE">
+  <meta property="og:description" content="Berapa lot yang pantas untuk modal Anda? Hitung dalam 10 detik — beserta zona risikonya.">
+  <link rel="stylesheet" href="assets/css/pages/tools-shared.css">
+  <link rel="stylesheet" href="assets/css/pages/risk-calculator.css">
+</head>
+<body>
+  <!-- @sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"/><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"/><path d="M17.996 5.125a4 4 0 012.526 5.77"/><path d="M18 18a4 4 0 002-7.465"/><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"/><path d="M6 18a4 4 0 01-2-7.465"/><path d="M6.004 5.125a4 4 0 00-2.526 5.77"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-octagon-x" viewBox="0 0 24 24"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-triangle-exclamation-point" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></symbol>
+  </svg>
+  <!-- /@sprite -->
+  <!-- @nav -->
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html" aria-label="NS TRADE — Home">
+        <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="28" height="28">
+        <span class="brand__name">NS TRADE</span>
+      </a>
+
+      <nav class="nav__menu" aria-label="Utama">
+        <div class="nav__group">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="dd-layanan">Layanan <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd" id="dd-layanan">
+            <a class="dd__item" href="join.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>NS TRADE VIP</b><i>Signal &amp; live trade harian</i></span></a>
+            <a class="dd__item" href="kurikulum.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg></span><span><b>Kurikulum</b><i>4 bab · 84+ subtopik dibedah</i></span></a>
+            <a class="dd__item" href="https://ternakakun.id/" target="_blank" rel="noopener"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Ternak Akun <svg class="ico ico--ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></b><i>Framework multi-akun &amp; EA</i></span></a>
+            <a class="dd__item" href="private-mentoring-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><span><b>Private Mentoring</b><i>Bimbingan 1-on-1, 5 hari</i></span></a>
+            <a class="dd__item" href="hypnotrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg></span><span><b>Hypnotrade</b><i>Psikologi &amp; mindset trading</i></span></a>
+          </div>
+        </div>
+        <div class="nav__group is-current">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="dd-tools">Tools <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd" id="dd-tools">
+            <a class="dd__item" href="economic-calendar-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><span><b>Economic Calendar</b><i>Jadwal rilis data penting</i></span></a>
+            <a class="dd__item" href="compound-calculator-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg></span><span><b>Compound Calculator</b><i>Simulasi pertumbuhan</i></span></a>
+            <a class="dd__item" href="ketahanan.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span><b>Kalkulator Ketahanan Dana</b><i>Risk engine multi-posisi</i></span></a>
+            <a class="dd__item" href="risk-calculator.html" aria-current="page"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calculator"/></svg></span><span><b>Kalkulator Risk Management</b><i>Lot &amp; zona risiko per trade</i></span></a>
+            <a class="dd__item" href="trader-journey.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Tes Level Trader</b><i>Anda di level berapa? - assessment singkat</i></span></a>
+          </div>
+        </div>
+        <div class="nav__group">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="dd-tentang">Tentang <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd" id="dd-tentang">
+            <a class="dd__item" href="track-record.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-badge-check"/></svg></span><span><b>Track Record</b><i>Rekam jejak terverifikasi</i></span></a>
+            <a class="dd__item" href="legalitas.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span><b>Legalitas</b><i>Lisensi &amp; validasi resmi</i></span></a>
+            <a class="dd__item" href="help-center.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg></span><span><b>Help Center</b><i>Jawaban resmi NS TRADE</i></span></a>
+            <a class="dd__item" href="narko-profil.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg></span><span><b>Narko Santoso's Journey</b><i>Kisah founder</i></span></a>
+            <a class="dd__item" href="nstrade-career.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span><b>Career</b><i>Gabung Core Team</i></span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm" href="join.html">Join VIP</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><span></span><span></span></button>
+      </div>
+    </div>
+
+    <div class="nav__sheet" id="menu" hidden>
+      <nav class="container" aria-label="Menu">
+        <h2>Layanan</h2>
+        <a href="join.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>NS TRADE VIP</b><i>Signal &amp; live trade harian</i></span></a>
+        <a href="kurikulum.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg></span><span><b>Kurikulum</b><i>4 bab · 84+ subtopik dibedah</i></span></a>
+        <a href="https://ternakakun.id/" target="_blank" rel="noopener"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Ternak Akun</b><i>Framework multi-akun &amp; EA</i></span></a>
+        <a href="private-mentoring-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><span><b>Private Mentoring</b><i>Bimbingan 1-on-1, 5 hari</i></span></a>
+        <a href="hypnotrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg></span><span><b>Hypnotrade</b><i>Psikologi &amp; mindset trading</i></span></a>
+        <h2>Tools</h2>
+        <a href="economic-calendar-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><span><b>Economic Calendar</b><i>Jadwal rilis data penting</i></span></a>
+        <a href="compound-calculator-nstrade.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg></span><span><b>Compound Calculator</b><i>Simulasi pertumbuhan</i></span></a>
+        <a href="ketahanan.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span><b>Kalkulator Ketahanan Dana</b><i>Risk engine multi-posisi</i></span></a>
+        <a href="risk-calculator.html" aria-current="page"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-calculator"/></svg></span><span><b>Kalkulator Risk Management</b><i>Lot &amp; zona risiko per trade</i></span></a>
+        <a href="trader-journey.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Tes Level Trader</b><i>Anda di level berapa? - assessment singkat</i></span></a>
+        <h2>Tentang</h2>
+        <a href="track-record.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-badge-check"/></svg></span><span><b>Track Record</b><i>Rekam jejak terverifikasi</i></span></a>
+        <a href="legalitas.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span><b>Legalitas</b><i>Lisensi &amp; validasi resmi</i></span></a>
+        <a href="help-center.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg></span><span><b>Help Center</b><i>Jawaban resmi NS TRADE</i></span></a>
+        <a href="narko-profil.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg></span><span><b>Narko Santoso's Journey</b><i>Kisah founder</i></span></a>
+        <a href="nstrade-career.html"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span><b>Career</b><i>Gabung Core Team</i></span></a>
+        <a class="btn btn--primary btn--lg btn--block" href="join.html">Join VIP</a>
+      </nav>
+    </div>
+    <div class="nav__progress" aria-hidden="true"><span></span></div>
+  </header>
+  <!-- /@nav -->
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="phero phero--plain" aria-labelledby="page-title">
+      <div class="container phero__copy">
+        <span class="eyebrow hero-rise">Kalkulator Risk Management</span>
+        <h1 class="h1 h1--sm hero-rise" id="page-title" style="--d:80ms">Berapa lot yang <span class="accent" style="display:inline">pantas</span> untuk modal Anda?</h1>
+        <p class="lead hero-rise" style="--d:160ms">Yang menghabiskan akun bukan analisa yang salah — tapi ukuran posisi yang salah. Hitung lot Anda dalam 10 detik, dan lihat di zona risiko mana Anda berdiri.</p>
+      </div>
+    </section>
+
+    <!-- ============ CALCULATOR ============ -->
+    <section class="section section--tight section--tool" aria-label="Kalkulator">
+      <div class="container">
+        <div class="tool">
+
+          <!-- parameters -->
+          <div class="panel hero-rise" style="--d:240ms">
+            <div class="panel__head"><span class="panel__title"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>Parameter</span></div>
+
+            <div class="fields">
+              <div class="field">
+                <span class="field__label" id="lblMode">Mode</span>
+                <div class="seg" id="modeSeg" role="group" aria-labelledby="lblMode">
+                  <button class="seg__btn is-active" type="button" data-mode="lot" aria-pressed="true">Hitung Lot</button>
+                  <button class="seg__btn" type="button" data-mode="cap" aria-pressed="false">Kebutuhan Modal</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field__label" id="lblCur">Mata Uang</span>
+                <div class="seg" id="curSeg" role="group" aria-labelledby="lblCur">
+                  <button class="seg__btn is-active" type="button" data-cur="USD" aria-pressed="true">USD ($)</button>
+                  <button class="seg__btn" type="button" data-cur="IDR" aria-pressed="false">Rupiah (Rp)</button>
+                </div>
+                <div class="chip-stat chip-stat--row"><span>Kurs USD/IDR</span><b id="rateVal">Rp16.300 *</b></div>
+              </div>
+
+              <div class="field" id="fBalance">
+                <label class="field__label" for="balance">Modal / Balance</label>
+                <div class="affix"><span id="preBal">$</span><input class="input" type="number" id="balance" inputmode="decimal" value="10000" min="0"></div>
+              </div>
+
+              <div class="field" id="fLotWant" hidden>
+                <label class="field__label" for="lotWant">Lot yang Ingin Dipakai</label>
+                <div class="affix"><input class="input" type="number" id="lotWant" inputmode="decimal" value="1" min="0.01" step="0.01"><span>lot</span></div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="riskPct">Risk per Trade</label>
+                <div class="range-row">
+                  <input class="range range--zones" type="range" id="riskSlider" min="0.1" max="10" step="0.1" value="1" aria-label="Risk per Trade (slider)">
+                  <div class="affix"><input class="input" type="number" id="riskPct" inputmode="decimal" value="1" min="0.1" max="100" step="0.1"><span>%</span></div>
+                </div>
+                <p class="field__hint">Geser slider atau ketik langsung. Zona warna = klasifikasi risiko.</p>
+              </div>
+
+              <div class="field">
+                <span class="field__label" id="lblSlm">Cara Input Stop Loss</span>
+                <div class="seg" id="slModeSeg" role="group" aria-labelledby="lblSlm">
+                  <button class="seg__btn is-active" type="button" data-slm="point" aria-pressed="true">Jarak Point</button>
+                  <button class="seg__btn" type="button" data-slm="price" aria-pressed="false">Harga Entry &amp; SL</button>
+                </div>
+              </div>
+
+              <div class="field" id="fSlPoint">
+                <label class="field__label" for="slPips">Stop Loss (dalam Point)</label>
+                <div class="affix"><input class="input" type="number" id="slPips" inputmode="decimal" value="500" min="1"><span>point</span></div>
+              </div>
+
+              <div class="field" id="fSlPrice" hidden>
+                <label class="field__label" for="entryPrice">Harga Entry</label>
+                <input class="input" type="number" id="entryPrice" inputmode="decimal" placeholder="4055.10" step="any">
+                <label class="field__label field__label--gap" for="slPrice">Harga Stop Loss</label>
+                <input class="input" type="number" id="slPrice" inputmode="decimal" placeholder="4050.10" step="any">
+                <p class="field__hint" id="priceHint">Jarak akan dihitung otomatis dalam point.</p>
+              </div>
+
+              <div class="field">
+                <span class="field__label" id="lblInst">Instrumen (nilai point per 1 lot)</span>
+                <div class="seg seg--wrap" id="instSeg" role="group" aria-labelledby="lblInst">
+                  <button class="seg__btn is-active" type="button" data-inst="1" aria-pressed="true">XAUUSD</button>
+                  <button class="seg__btn" type="button" data-inst="1" aria-pressed="false">Forex Major</button>
+                  <button class="seg__btn" type="button" data-inst="jpy" aria-pressed="false">Pair JPY</button>
+                  <button class="seg__btn" type="button" data-inst="custom" aria-pressed="false">Custom</button>
+                </div>
+                <p class="field__hint" id="instHint">1 point = 0.01 harga gold. Contoh: 4055.10 → 4055.15 = naik 5 point. Nilai ± $1 per point per 1.0 lot.</p>
+              </div>
+
+              <div class="field" id="fPipVal" hidden>
+                <label class="field__label" for="pipVal">Nilai Point per 1 Lot</label>
+                <div class="affix"><span>$</span><input class="input" type="number" id="pipVal" inputmode="decimal" value="1" min="0.01" step="0.01"></div>
+              </div>
+            </div>
+
+            <div class="adv">
+              <button class="adv__toggle" id="advToggle" type="button" aria-expanded="false" aria-controls="advBody"><span><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>Fitur Lanjutan</span><svg class="ico adv__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+              <div class="adv__body" id="advBody"><div>
+
+                <div class="adv__row">
+                  <div class="adv__head"><label class="switch"><input type="checkbox" id="budOn" aria-label="Anggaran Risk Harian"><span></span></label><div><b>Anggaran Risk Harian</b><small>Berapa "peluru" Anda hari ini</small></div></div>
+                  <div class="adv__sub" id="budSub" hidden>
+                    <div class="field"><label class="field__label" for="dailyPct">Batas Loss Harian</label>
+                      <div class="affix"><input class="input" type="number" id="dailyPct" inputmode="decimal" value="3" min="0.1" step="0.5"><span>%</span></div></div>
+                    <div class="field"><label class="field__label" for="lossUsed">Sudah Loss Berapa Kali Hari Ini</label>
+                      <div class="affix"><input class="input" type="number" id="lossUsed" inputmode="numeric" value="0" min="0" step="1"><span>x</span></div></div>
+                  </div>
+                </div>
+
+                <div class="adv__row">
+                  <div class="adv__head"><label class="switch"><input type="checkbox" id="mgOn" aria-label="Cek Margin &amp; Leverage"><span></span></label><div><b>Cek Margin &amp; Leverage</b><small>Apakah lot ini muat di akun Anda</small></div></div>
+                  <div class="adv__sub" id="mgSub" hidden>
+                    <div class="field"><span class="field__label" id="lblLev">Leverage</span>
+                      <div class="seg" id="levSeg" role="group" aria-labelledby="lblLev">
+                        <button class="seg__btn" type="button" data-lev="100" aria-pressed="false">1:100</button>
+                        <button class="seg__btn is-active" type="button" data-lev="500" aria-pressed="true">1:500</button>
+                        <button class="seg__btn" type="button" data-lev="1000" aria-pressed="false">1:1000</button>
+                      </div></div>
+                    <div class="field" id="fMgEntry"><label class="field__label" for="mgEntry">Harga Entry (untuk hitung margin)</label>
+                      <input class="input" type="number" id="mgEntry" inputmode="decimal" placeholder="4055.10" step="any">
+                      <p class="field__hint">Terisi otomatis bila Anda memakai mode "Harga Entry &amp; SL".</p></div>
+                  </div>
+                </div>
+
+                <div class="adv__row">
+                  <div class="adv__head"><label class="switch"><input type="checkbox" id="rrOn" aria-label="Target &amp; Risk:Reward"><span></span></label><div><b>Target &amp; Risk:Reward</b><small>RR + ekspektasi per trade</small></div></div>
+                  <div class="adv__sub" id="rrSub" hidden>
+                    <div class="field"><label class="field__label" for="tpVal" id="tpLabel">Take Profit (jarak point)</label>
+                      <div class="affix"><input class="input" type="number" id="tpVal" inputmode="decimal" value="1000" min="0" step="any"><span id="tpSuf">point</span></div></div>
+                    <div class="field"><label class="field__label" for="wrPct">Perkiraan Winrate Anda</label>
+                      <div class="affix"><input class="input" type="number" id="wrPct" inputmode="numeric" value="50" min="1" max="99"><span>%</span></div></div>
+                  </div>
+                </div>
+
+              </div></div>
+            </div>
+
+            <button class="btn btn--ghost btn--block" id="shareBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span>Salin Link Simulasi Ini</span></button>
+          </div>
+
+          <!-- live result -->
+          <div class="panel panel--result hero-rise" id="hasil" style="--d:320ms" aria-live="polite">
+            <div class="panel__head"><span class="panel__title"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg>Hasil — Live</span><span class="status" aria-hidden="true"></span></div>
+
+            <div class="gauge">
+              <div class="meter"><span class="meter__mark" id="gmark"></span></div>
+              <div class="meter__scale"><span>Low Risk ≤1%</span><span>Aman 1–2%</span><span>High Risk &gt;2%</span></div>
+            </div>
+
+            <div class="zone">
+              <p class="zone__top"><span class="zone__label" id="zoneLabel">AMAN</span><span class="zone__pct" id="zonePct">risk 1% per trade</span></p>
+              <p class="zone__desc" id="zoneDesc"></p>
+            </div>
+
+            <div class="readout bigres">
+              <span class="readout__label" id="bigLabel">LOT YANG DIREKOMENDASIKAN</span>
+              <span class="readout__value" id="bigVal">0.20 lot</span>
+              <span class="readout__sub" id="bigAlt"></span>
+            </div>
+
+            <dl class="kv">
+              <div><dt>Risk per Trade</dt><dd id="rRisk">—</dd></div>
+              <div><dt>Nilai per Point (di lot ini)</dt><dd id="rPip">—</dd></div>
+              <div><dt>Risk Aktual Setelah Pembulatan</dt><dd id="rActual">—</dd></div>
+              <div><dt>Jika SL Tersentuh</dt><dd id="rLoss">—</dd></div>
+            </dl>
+
+            <div class="streak">
+              <div class="streak__bars" id="streakBars" aria-hidden="true"></div>
+              <p class="streak__text" id="streakBox"></p>
+            </div>
+
+            <div class="callout" id="budBox" hidden></div>
+            <div class="callout" id="mgBox" hidden></div>
+            <div class="callout" id="rrBox" hidden></div>
+
+            <div class="formula">
+              <span class="formula__k">Rumus — dengan angka Anda</span>
+              <code id="formulaTxt"></code>
+            </div>
+            <div class="callout callout--bad" id="warnNote" hidden></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEARN ============ -->
+    <section class="section section--tight" aria-label="Penjelasan">
+      <div class="container">
+        <div class="faq__grid learn">
+          <div class="faq__copy">
+            <!-- explanation graphic: how the lot follows from risk and stop-loss, with the visitor's numbers -->
+            <figure class="card card--glow flowcard" data-live data-reveal aria-hidden="true">
+              <div class="card__body">
+                <span class="kicker">Rumus — dengan angka Anda</span>
+                <ol class="flow">
+                  <li class="flow__node" style="--i:0"><i id="fk0">Modal / Balance</i><b id="fv0">$10,000</b></li>
+                  <li class="flow__op" style="--i:1"><span id="fo0">× 1.0%</span></li>
+                  <li class="flow__node" style="--i:2"><i id="fk1">Risk per Trade</i><b id="fv1">$100</b></li>
+                  <li class="flow__op" style="--i:3"><span id="fo1">÷ (500 point × $1.00/point)</span></li>
+                  <li class="flow__node flow__node--out" style="--i:4"><i id="fk2">Lot</i><b id="fv2">0.20 lot</b></li>
+                </ol>
+              </div>
+            </figure>
+          </div>
+
+          <div class="faq__list" data-accordion data-reveal>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Kenapa standar profesionalnya 1–2% per trade?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Karena losing streak adalah <b>kepastian statistik</b>, bukan tanda sistem rusak. Dengan winrate 50%, lima loss beruntun hampir pasti terjadi dalam 100 trade. Di risk 1%, streak itu hanya menggores ±5% modal — Anda tetap tenang dan sistem tetap jalan. Di risk 10%, streak yang sama memangkas ±40% modal, dan Anda butuh +67% hanya untuk kembali ke titik awal. Risk kecil bukan soal takut; soal <b>memastikan Anda masih ada saat sistem Anda bekerja</b>.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Bagaimana menentukan SL dalam point?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>SL yang benar diletakkan <b>di balik struktur harga</b> — di bawah support untuk buy, di atas resistance untuk sell — bukan angka bulat yang nyaman. Ukur jaraknya dalam point dari rencana entry (contoh gold: entry 4055.10, SL 4050.10 = jarak <b>500 point</b>), masukkan ke kalkulator ini, dan <b>lot-lah yang menyesuaikan</b> — bukan SL yang dipersempit demi lot besar. Mempersempit SL demi lot adalah membalik logika risk management.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Kenapa lot dibulatkan ke bawah?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p>Broker hanya menerima kelipatan 0.01 lot. Kalkulator ini membulatkan <b>ke bawah</b> — sehingga risk aktual Anda selalu <b>sama atau lebih kecil</b> dari target, tidak pernah lebih besar. Baris "Risk Aktual Setelah Pembulatan" menunjukkan angka jujurnya.</p></div></div></div>
+            <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false">Apa itu "point" — dan bedanya dengan pip?<span class="qa__plus" aria-hidden="true"></span></button></h3><div class="qa__a"><div><p><b>Point = digit terkecil pada harga.</b> Gold 4055.10 → 4055.15 = naik <b>5 point</b> (1 point = 0.01). Pair JPY 162.200 → 162.150 = turun <b>50 point</b> (1 point = 0.001). EURUSD 1.14200 → 1.14220 = naik <b>20 point</b> (1 point = 0.00001). Sebagai pembanding, 1 pip = 10 point pada kuotasi modern. Nilai per point per 1.0 lot: XAUUSD dan forex major ± <b>$1</b>; pair JPY ± $0.6–0.7 (kalkulator ini menghitungnya dari kurs USDJPY terkini). Kalau spesifikasi broker Anda berbeda, pakai mode <b>Custom</b>.</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="closing" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="closing__card" data-reveal="scale">
+          <canvas class="aurora closing__aurora" data-aurora data-intensity="0.74" data-height="0.86" data-seed="4.6" data-speed="0.8" aria-hidden="true"></canvas>
+          <div class="closing__shade" aria-hidden="true"></div>
+          <div class="closing__copy">
+            <h2 class="h2" id="cta-title">Satu posisi sudah terukur.</h2>
+            <p class="lead">Sekarang uji ketahanan seluruh akun Anda terhadap banyak posisi sekaligus — atau pelajari sistem lengkapnya.</p>
+            <div class="closing__actions">
+              <a class="btn btn--glass btn--lg" href="ketahanan.html"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>Kalkulator Ketahanan Dana</a>
+              <a class="btn btn--glass btn--lg" href="trader-journey.html"><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg>Uji Diri di Trader Lab</a>
+              <a class="btn btn--primary btn--lg" href="https://nanya.online/telens" data-fbevent="Lead" data-ch="whatsapp" target="_blank" rel="noopener">Belajar Sistemnya di VIP <svg class="ico btn__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- result follows you on small screens -->
+  <div class="resbar" id="resbar" aria-hidden="true">
+    <span class="resbar__text"><span class="resbar__k" id="resbarK">LOT YANG DIREKOMENDASIKAN</span><span class="resbar__v" id="resbarV">0.20 lot</span></span>
+    <a class="round" href="#hasil" tabindex="-1" aria-label="Lihat hasil"><svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+  </div>
+
+  <!-- @footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="NS TRADE — Home">
+            <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="28" height="28" loading="lazy">
+            <span class="brand__name">NS TRADE</span>
+          </a>
+          <a class="btn btn--ghost btn--sm" href="https://access.nst-idn.com/member-area/login/" target="_blank" rel="noopener">Login <svg class="ico btn__arrow btn__arrow--up" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <nav class="footer__col" aria-label="Layanan">
+          <h2>Layanan</h2>
+          <a href="join.html">NS TRADE VIP</a>
+          <a href="kurikulum.html">Kurikulum</a>
+          <a href="https://ternakakun.id/" target="_blank" rel="noopener">Ternak Akun</a>
+          <a href="private-mentoring-nstrade.html">Private Mentoring</a>
+          <a href="hypnotrade.html">Hypnotrade</a>
+        </nav>
+        <nav class="footer__col" aria-label="Tools">
+          <h2>Tools</h2>
+          <a href="economic-calendar-nstrade.html">Economic Calendar</a>
+          <a href="compound-calculator-nstrade.html">Compound Calculator</a>
+          <a href="ketahanan.html">Kalkulator Ketahanan Dana</a>
+          <a href="risk-calculator.html">Kalkulator Risk Management</a>
+          <a href="trader-journey.html">Tes Level Trader</a>
+        </nav>
+        <nav class="footer__col" aria-label="Tentang">
+          <h2>Tentang</h2>
+          <a href="index.html">Home</a>
+          <a href="track-record.html">Track Record</a>
+          <a href="legalitas.html">Legalitas</a>
+          <a href="help-center.html">Help Center</a>
+          <a href="narko-profil.html">Narko Santoso's Journey</a>
+          <a href="nstrade-career.html">Career</a>
+        </nav>
+      </div>
+
+      <div class="footer__legal">
+        <p><b>Legal</b> : <b>PT. Nusantara Sentosa Teknologi (NIB 1402220076881)</b> adalah entitas teknologi dan operasional dalam ekosistem <b>NS TRADE</b>, yang berada di bawah naungan badan hukum yang didirikan berdasarkan hukum Republik Indonesia dan telah memiliki izin sebagai <b>Penasihat Berjangka</b> dari <b>BAPPEBTI</b> dengan No. <b>03/BAPPEBTI/SI-PNB/07/2025</b>. Ruang lingkup kegiatannya meliputi edukasi perdagangan berjangka, pemberian nasihat pasar, serta layanan sistem, teknologi, dan komunitas dalam ekosistem NS TRADE.</p>
+        <p><b>PT. Nusantara Sentosa Teknologi</b> berfokus pada pengembangan teknologi, operasional, serta layanan pendukung dalam ekosistem NS TRADE. NS TRADE <b>bukan broker atau pialang berjangka</b>, tidak menghimpun, menerima titipan, maupun mengelola dana nasabah, serta tidak menawarkan produk investasi dalam bentuk apa pun.</p>
+        <p><b>Risk Warning:</b> Trading produk ber-leverage seperti forex, gold, dan instrumen derivatif lainnya memiliki tingkat risiko tinggi terhadap modal Anda dan belum tentu sesuai untuk semua orang. Pastikan Anda memahami sepenuhnya risiko yang ada, mempertimbangkan tujuan keuangan serta tingkat pengalaman Anda sebelum trading, dan bila perlu carilah nasihat independen. Seluruh konten NS TRADE bersifat edukatif semata dan bukan merupakan saran investasi, jaminan profit, atau ajakan finansial. Baca selengkapnya di <a href="legalitas.html">halaman Legalitas</a>.</p>
+      </div>
+      <p class="footer__copy">Copyright © 2026 NS TRADE - All Rights Reserved.</p>
+    </div>
+  </footer>
+  <!-- /@footer -->
+  <!-- @scripts -->
+  <script src="assets/js/aurora.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <!-- /@scripts -->
+  <script src="assets/js/pages/risk-calculator.js" defer></script>
+</body>
+</html>
