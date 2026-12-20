@@ -864,7 +864,12 @@ html:not(.js) .qa__plus { display: none; }
 .dialog__head > .eyebrow { justify-self: start; }
 .dialog__head .h3 { font-size: 1.5rem; font-weight: 450; letter-spacing: -.025em; padding-right: 48px; }
 .dialog__close { position: absolute; top: 18px; right: 18px; }
-.dialog__body { padding: 24px 28px 28px; overflow-y: auto; overscroll-behavior: contain; }
+/* the panel is a column capped at the screen height: head and foot stay put, the body scrolls.
+   Any wrapper between the dialog and its body must also be a shrinkable column (.dialog__pane). */
+.dialog__pane { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.dialog__pane[hidden] { display: none; }
+.dialog__head, .dialog__foot { flex: none; }
+.dialog__body { flex: 1 1 auto; min-height: 0; padding: 24px 28px 28px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .dialog__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 28px; border-top: 1px solid var(--line); }
 .dialog__foot .spacer { flex: 1; }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
@@ -973,7 +978,7 @@ html:has(.dialog[open]) { overflow: hidden; }
   .kv { --cols: 2; }
   .table th, .table td { padding: 12px 14px; }
   .closing__card { min-height: 420px; }
-  .dialog { border-radius: 20px; }
+  .dialog { border-radius: 20px; max-height: calc(100dvh - 16px); width: calc(100vw - 16px); }
   .dialog__head { padding: 22px 20px 16px; }
   .dialog__body { padding: 20px; }
   .dialog__foot { padding: 14px 20px; }
