@@ -14,6 +14,7 @@
  *   <!-- @nav -->     <!-- /@nav -->       partials/nav.html (current page marked)
  *   <!-- @footer -->  <!-- /@footer -->    partials/footer.html
  *   <!-- @scripts --> <!-- /@scripts -->   partials/scripts.html
+ *   <!-- @layout bare -->                   opt out of nav + footer (admin tools)
  *
  * Icons: any Lucide icon works — write <svg class="ico"><use href="#i-NAME"/></svg>
  * and run the sync. Brand/custom icons live in partials/icons-custom.json.
@@ -68,8 +69,12 @@ for (const file of pages) {
     html = html.replace(re, (m, pad) => `${pad}<!-- @${name} -->\n${indent(content, pad)}\n${pad}<!-- /@${name} -->`);
   };
   fill('head', partials.head);
-  fill('nav', navFor(file));
-  fill('footer', partials.footer);
+  // a page marked <!-- @layout bare --> (e.g. the admin dashboard) has no site nav or footer
+  const bare = html.includes('<!-- @layout bare -->');
+  if (!bare) {
+    fill('nav', navFor(file));
+    fill('footer', partials.footer);
+  }
   fill('scripts', partials.scripts);
 
   // sprite: every #i-name referenced anywhere in the page (markup or inline script)

@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nst-idn",
+  "compatibility_date": "2026-07-20",
+  "observability": {
+    "enabled": true
+  },
+
+  // ── Campaign analytics (/funding-campaign-analytics) ──────────────────────
+  // Dashboard untuk halaman /funding-campaign. Data disimpan di D1.
+  // Setup lengkap: readme/campaign-analytics-setup.md
+  // ──────────────────────────────────────────────────────────────────────────
+  "d1_databases": [
+    {
+      "binding": "CAMPAIGN_DB",
+      "database_name": "nst-campaign-analytics",
+      "database_id": "35f07045-f49f-4a2d-8998-8b63e4f94237"
+    }
+  ],
+
+  // Setiap hari 03.00 WIB: hapus data pelamar yang lebih tua dari 12 bulan.
+  "triggers": { "crons": ["0 20 * * *"] },
+
+  "main": "functions/api/capi.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}

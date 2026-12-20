@@ -1,0 +1,26 @@
+# Cloudflare Workers Assets: never upload internal files to the public site.
+# (Workers Assets does NOT read .gitignore — only this file.)
+.git
+.git/**
+.wrangler
+.wrangler/**
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+node_modules
+node_modules/**
+functions
+functions/**
+readme
+readme/**
+tools
+tools/**
+partials
+partials/**
+_audit
+_audit/**
+*.md
+.gitignore
+.assetsignore
+wrangler.jsonc

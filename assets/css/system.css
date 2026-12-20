@@ -247,6 +247,9 @@ i, em { font-style: normal; }
 .btn--ghost:hover { background: rgba(255, 255, 255, .08); border-color: var(--line-3); }
 .btn--glass { color: var(--ink); background: rgba(6, 12, 28, .5); border-color: rgba(200, 220, 255, .28); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .btn--glass:hover { background: rgba(6, 12, 28, .7); border-color: rgba(200, 220, 255, .5); }
+/* destructive actions only (delete, remove) */
+.btn--danger { color: #ffd5d9; background: rgba(255, 122, 133, .08); border-color: rgba(255, 122, 133, .34); }
+.btn--danger:hover { background: rgba(255, 122, 133, .16); border-color: rgba(255, 122, 133, .6); color: #fff; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .actions--center { justify-content: center; }
@@ -834,6 +837,44 @@ html:not(.js) .qa__plus { display: none; }
 .bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
 .bar > span { display: block; height: 100%; width: var(--at, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--blue-2) 70%, #cfe0ff); box-shadow: 0 0 12px var(--blue-2); transition: width .6s var(--ease-out); }
 
+/* checkbox row: <label class="check"><input type="checkbox"><span>…</span></label> */
+.check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.55; color: var(--ink-2); cursor: pointer; text-wrap: pretty; }
+.check input { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 7px; border: 1px solid var(--line-3); background: rgba(255, 255, 255, .04); display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.check input::after { content: ""; width: 10px; height: 6px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform .25s var(--ease-out); }
+.check input:checked { background: linear-gradient(180deg, #3c75f5, #1f4fdd); border-color: rgba(190, 215, 255, .6); box-shadow: 0 4px 14px -4px rgba(42, 102, 255, .8); }
+.check input:checked::after { transform: rotate(-45deg) scale(1); }
+.check input:focus-visible { outline: 2px solid var(--blue-3); outline-offset: 2px; }
+.check:hover input:not(:checked) { border-color: var(--blue-3); }
+
+/* file drop: <label class="drop"><input type="file" class="sr"><span class="tile">…</span><span class="drop__text">…</span></label> */
+.drop { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--line-3); background: rgba(255, 255, 255, .025); cursor: pointer; transition: border-color .25s ease, background-color .25s ease; }
+.drop:hover, .drop.is-over { border-color: var(--blue-2); background: rgba(42, 102, 255, .08); }
+.drop:focus-within { border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(42, 102, 255, .18); }
+.drop__text { display: grid; gap: 2px; min-width: 0; }
+.drop__text b { font-size: .9375rem; font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop__text i { font-size: .8125rem; color: var(--ink-3); }
+.drop.has-file { border-style: solid; border-color: rgba(88, 224, 165, .4); background: rgba(88, 224, 165, .05); }
+.drop.has-file .tile { color: var(--ok); }
+
+/* dialog — native <dialog class="dialog">: centred panel over a blurred page */
+.dialog { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; margin: auto; border: 1px solid var(--line-2); border-radius: 24px; color: var(--ink); background: linear-gradient(180deg, #0d1424 0%, #080c16 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 40px 120px -20px rgba(0, 0, 0, .9), 0 0 80px -30px rgba(42, 102, 255, .6); overflow: hidden; }
+.dialog[open] { display: flex; flex-direction: column; animation: dialog-in .45s var(--ease-out); }
+.dialog::backdrop { background: rgba(3, 5, 9, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fade-in .3s ease; }
+.dialog__head { position: relative; display: grid; gap: 10px; padding: 28px 28px 20px; border-bottom: 1px solid var(--line); background: radial-gradient(80% 140% at 0% 0%, rgba(42, 102, 255, .16), transparent 70%); }
+.dialog__head > .eyebrow { justify-self: start; }
+.dialog__head .h3 { font-size: 1.5rem; font-weight: 450; letter-spacing: -.025em; padding-right: 48px; }
+.dialog__close { position: absolute; top: 18px; right: 18px; }
+.dialog__body { padding: 24px 28px 28px; overflow-y: auto; overscroll-behavior: contain; }
+.dialog__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 28px; border-top: 1px solid var(--line); }
+.dialog__foot .spacer { flex: 1; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+html:has(.dialog[open]) { overflow: hidden; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 300; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; font-size: .9375rem; color: var(--ink); background: rgba(10, 16, 32, .92); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .9); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .45s var(--ease-out); }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+
 /* ---------- 8. Footer ---------- */
 .footer { border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px) 40px; }
 .footer__grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 40px 32px; }
@@ -932,6 +973,10 @@ html:not(.js) .qa__plus { display: none; }
   .kv { --cols: 2; }
   .table th, .table td { padding: 12px 14px; }
   .closing__card { min-height: 420px; }
+  .dialog { border-radius: 20px; }
+  .dialog__head { padding: 22px 20px 16px; }
+  .dialog__body { padding: 20px; }
+  .dialog__foot { padding: 14px 20px; }
   .stack { --card-h: min(600px, calc(100svh - var(--nav-h) - 84px)); }
   .pcard { top: calc(var(--nav-h) + 64px + var(--i) * 10px); }
   .pcard__inner { border-radius: 22px; gap: 16px; }

@@ -100,3 +100,36 @@
 @media (min-width: 641px) and (max-width: 860px) {
   .grid--3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* ---------- talent pool: clickable job cards ---------- */
+.job[data-job] { cursor: pointer; }
+.job[data-job]:hover .job__apply { background: rgba(255, 255, 255, .08); border-color: var(--line-3); }
+.job[data-job]:hover .job__apply .btn__arrow { transform: translateX(4px); }
+.job__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.job__loc { display: inline-flex; align-items: center; gap: 6px; font-size: .8125rem; color: var(--ink-3); }
+.job__loc .ico { width: 14px; height: 14px; }
+.jobs__empty { padding: 18px 22px; border-radius: 18px; border: 1px dashed var(--line-2); color: var(--ink-2); font-size: .9375rem; text-align: center; }
+.jobs__noscript { max-width: 1000px; margin: 16px auto 0; grid-template-columns: 1fr; }
+.jobs.is-loading .job { opacity: .55; }
+
+/* ---------- talent pool: apply dialog ---------- */
+.apply .fields { gap: 18px; }
+.field__opt { font-family: var(--font); font-size: .75rem; letter-spacing: 0; text-transform: none; color: var(--ink-4); font-weight: 400; }
+.apply__count { text-align: right; font-variant-numeric: tabular-nums; }
+.apply__count.is-short { color: var(--caution); }
+.apply__checks { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
+.apply__checks legend { margin-bottom: 12px; padding: 0; }
+.apply__checks .check { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line); transition: border-color .25s ease, background-color .25s ease; }
+.apply__checks .check:has(input:checked) { border-color: rgba(110, 160, 255, .4); background: rgba(42, 102, 255, .07); color: var(--ink); }
+.apply__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.apply__consent { text-align: center; }
+.apply #applySubmit[disabled] { opacity: .7; cursor: wait; }
+.apply #applySubmit .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: spin .8s linear infinite; }
+.apply__done { display: grid; justify-items: center; gap: 14px; padding: 48px 28px 40px; text-align: center; }
+.apply__done[hidden] { display: none; }
+.apply__done .body { max-width: 40ch; }
+.apply__ok { position: relative; display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 6px; border-radius: 50%; color: var(--ok); background: rgba(88, 224, 165, .1); border: 1px solid rgba(88, 224, 165, .4); box-shadow: 0 0 0 10px rgba(88, 224, 165, .05), 0 0 40px -6px rgba(88, 224, 165, .6); animation: ok-pop .7s var(--ease-out) both; }
+.apply__ok .ico { width: 32px; height: 32px; stroke-width: 2; stroke-dasharray: 30; stroke-dashoffset: 30; animation: ok-draw .6s var(--ease-out) .25s forwards; }
+@keyframes ok-pop { from { transform: scale(.6); opacity: 0; } }
+@keyframes ok-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .apply__ok .ico { stroke-dashoffset: 0; } }

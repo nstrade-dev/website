@@ -1,10 +1,15 @@
 # reference captures of the old site — local only, not part of the website
 _audit/
 
-# secrets and local files
+# wrangler / secrets
+.wrangler
+.dev.vars*
+!.dev.vars.example
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+
 .DS_Store
 node_modules/
