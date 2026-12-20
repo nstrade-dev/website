@@ -5,8 +5,16 @@
 import { handleTrack, handleStats } from "./_campaign-tracker.js";
 import { handleTalent, cleanupTalent } from "./_talent.js";
 
-const MAIN_ORIGIN = "https://www.nst-vip.id";
-const CAREER_HOST = "career.nst-vip.id";
+// Domains come from "vars" in wrangler.jsonc, so one codebase serves any site:
+//   MAIN_HOST   — the main site host; the www/bare twin redirects here
+//   CAREER_HOST — the career subdomain (career page at /, admin at /admin)
+// Defaults keep nst-vip.id working when the vars are not set.
+function hosts(env) {
+  const main = String(env.MAIN_HOST || "www.nst-vip.id").toLowerCase();
+  const bare = main.replace(/^www\./, "");
+  const twin = main === bare ? `www.${bare}` : bare;
+  return { main, twin, career: String(env.CAREER_HOST || `career.${bare}`).toLowerCase() };
+}
 
 // Halaman karier: alamat di subdomain → file di repo.
 const CAREER_PAGES = { "/": "/nstrade-career", "/admin": "/talent-admin" };
@@ -18,46 +26,47 @@ const CAREER_OLD_PATHS = {
   "/talent-admin.html": "/admin",
 };
 
-/** Aturan alamat untuk career.nst-vip.id. Mengembalikan Response, atau null bila tidak berlaku. */
+/** Aturan alamat untuk subdomain karier. Mengembalikan Response, atau null bila tidak berlaku. */
 function routeCareer(request, env, url, host) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
 
+  const { main, twin, career } = hosts(env);
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/$/, "") : url.pathname;
   const moved = Object.hasOwn(CAREER_OLD_PATHS, path) ? CAREER_OLD_PATHS[path] : null;
 
-  if (host === "nst-vip.id" || host === "www.nst-vip.id") {
+  if (host === main || host === twin) {
     // 302 (sementara) supaya mudah dibatalkan; browser tidak menyimpannya permanen.
-    return moved ? Response.redirect(`https://${CAREER_HOST}${moved}${url.search}`, 302) : null;
+    return moved ? Response.redirect(`https://${career}${moved}${url.search}`, 302) : null;
   }
-  if (host !== CAREER_HOST) return null;
+  if (host !== career) return null;
 
-  if (moved) return Response.redirect(`https://${CAREER_HOST}${moved}${url.search}`, 302);
+  if (moved) return Response.redirect(`https://${career}${moved}${url.search}`, 302);
   if (Object.hasOwn(CAREER_PAGES, path)) {
     return env.ASSETS.fetch(new Request(new URL(CAREER_PAGES[path], url), request));
   }
   if (/^\/(api|assets)\//.test(path) || path === "/pixel-helper.js" || path === "/robots.txt") return null;
 
   // Halaman lain tetap milik website utama.
-  return Response.redirect(`${MAIN_ORIGIN}${url.pathname}${url.search}`, 302);
+  return Response.redirect(`https://${main}${url.pathname}${url.search}`, 302);
 }
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    const host = request.headers.get("host") || url.host;
+    const host = (request.headers.get("host") || url.host).toLowerCase();
     const careerResponse = routeCareer(request, env, url, host);
     if (careerResponse) return careerResponse;
 
-    // Apex -> www redirect (works regardless of edge redirect rules).
+    // www/bare twin -> MAIN_HOST (works regardless of edge redirect rules).
     // Only applies to page requests (GET/HEAD), never to API calls.
     if (
-      host === "nst-vip.id" &&
+      host === hosts(env).twin &&
       (request.method === "GET" || request.method === "HEAD") &&
       !url.pathname.startsWith("/api/")
     ) {
       return Response.redirect(
-        `https://www.nst-vip.id${url.pathname}${url.search}`,
+        `https://${hosts(env).main}${url.pathname}${url.search}`,
         301
       );
     }
@@ -148,7 +157,7 @@ async function handleCapi(request, env) {
     const body = await request.json();
     const eventName = body.eventName;
     const eventId = body.eventId;
-    const sourceUrl = body.sourceUrl || request.headers.get("referer") || "https://www.nst-vip.id";
+    const sourceUrl = body.sourceUrl || request.headers.get("referer") || `https://${hosts(env).main}`;
 
     if (!eventName || !eventId) {
       return new Response(

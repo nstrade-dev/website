@@ -71,6 +71,14 @@ the intended way to go live, but don't run it just to test. Files listed in
 `.assetsignore` (functions, readme, tools, partials, docs) are never uploaded
 as public assets.
 
+### Domain
+
+The Worker reads two settings from `"vars"` in `wrangler.jsonc`:
+`MAIN_HOST` (main site; its www/bare twin redirects there) and `CAREER_HOST`
+(career page at `/`, admin at `/admin`). Without them it uses
+`www.nst-vip.id` and `career.nst-vip.id`. Add each host as a custom domain on
+the Worker in Cloudflare.
+
 ## Editing
 
 - Design rules: `DESIGN.md`. Shared styles: `assets/css/system.css`.
